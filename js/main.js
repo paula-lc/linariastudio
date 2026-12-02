@@ -210,6 +210,16 @@ iniciarNaipes();
     actualiza(false);
     addEventListener('idioma', () => { pintaPlazas(); actualiza(false); });
 
+    // Pulsar una poción marca a su maestra sin mover la página. Si se deja al navegador, al dar el foco
+    // al botón de debajo lo desplaza a la vista (con scroll suave), y al pulsar varias seguidas "baila".
+    $$('.pocion__etq').forEach(etq => etq.addEventListener('click', e => {
+      e.preventDefault();
+      const r = document.getElementById(etq.htmlFor);
+      if (!r) return;
+      if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      r.focus({ preventScroll: true, focusVisible: false });
+    }));
+
     // "Elegir sus cartas" en las fichas: marca a la maestra y baja al recetario
     $$('[data-elegir]').forEach(a => a.addEventListener('click', () => {
       const r = radios.find(x => x.value === a.dataset.elegir);
