@@ -786,30 +786,15 @@
 .maestras__pregunta { display: block; width: 100%; margin: 0 0 6px; padding: 0; text-align: center; font-style: italic; font-size: 30px; line-height: 1.2; color: var(--granate); }
 .maestras__pociones, .maestras__opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 460px; margin-inline: auto; }
 .maestras__pociones { justify-items: center; align-items: end; margin-bottom: 4px; }
-.pocion { width: min(92px, 100%); height: auto; overflow: visible; }
-.pocion__etq { display: grid; justify-items: center; width: 100%; cursor: pointer; transition: translate .5s var(--muelle); }
+/* pociones ilustradas (src: tus SVG); el JS sube el rectángulo .pocion__nivel que recorta el líquido */
+.pocion { display: block; width: min(96px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 6px 6px rgba(47, 42, 31, .18)); }
+.pocion--ambas { width: min(104px, 100%); }
+.pocion__etq { display: grid; justify-items: center; align-items: end; width: 100%; cursor: pointer; transition: translate .5s var(--muelle); }
 .pocion__etq:hover { translate: 0 -5px; }
 .pocion__etq:hover .pocion { animation: remueve .8s ease-in-out; transform-origin: 50% 90%; }
-.pocion--ambas { width: min(104px, 100%); }
-.pocion__vidrio { fill: rgba(255, 255, 255, .4); stroke: var(--tinta); stroke-width: 1.5; stroke-linejoin: round; filter: url(#mano); }
-.pocion__brillo { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: .85; }
-.pocion__corcho { fill: var(--kraft); stroke: var(--kraft-hondo); stroke-width: 1.2; filter: url(#mano); }
-.pocion__cuerda { fill: none; stroke: var(--granate); stroke-width: 1.6; stroke-linecap: round; }
-.pocion__liquido { transform-box: view-box; translate: 0 104px; transition: translate 1.3s var(--muelle); }
-.pocion--bruja .pocion__liquido { fill: var(--rosa); }
-.pocion--driade .pocion__liquido { fill: var(--lima); }
-.recetario[data-plan="bruja"] .pocion--bruja .pocion__liquido,
-.recetario[data-plan="driade"] .pocion--driade .pocion__liquido,
-.recetario[data-plan="ambas"] .pocion .pocion__liquido { translate: 0 52px; }
-.recetario[data-plan="ambas"] .pocion--driade .pocion__liquido { transition-delay: .12s; }
-.recetario[data-plan="ambas"] .pocion--ambas .pocion__liquido { transition-delay: .24s; }
-.pocion__burbujas circle { fill: rgba(255, 255, 255, .8); opacity: 0; }
-.recetario[data-plan="bruja"] .pocion--bruja .pocion__burbujas circle,
-.recetario[data-plan="driade"] .pocion--driade .pocion__burbujas circle,
-.recetario[data-plan="ambas"] .pocion__burbujas circle { animation: burbuja 2.6s ease-in infinite; }
-.pocion__burbujas circle:nth-child(2) { animation-delay: .8s !important; }
-.pocion__burbujas circle:nth-child(3) { animation-delay: 1.5s !important; }
-@keyframes burbuja { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: 0 -48px; } }
+.pocion__burbuja { fill: rgba(255, 255, 255, .75); opacity: 0; }
+.pocion.is-llena .pocion__burbuja { animation: burbuja 2.6s ease-in infinite; animation-delay: var(--retardo, 0s); }
+@keyframes burbuja { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: 0 var(--sube, -300px); } }
 .recetario.is-remueve .pocion { animation: remueve .8s ease-in-out; transform-origin: 50% 90%; }
 @keyframes remueve { 25% { rotate: -5deg; } 55% { rotate: 4deg; } 80% { rotate: -1.5deg; } }
 

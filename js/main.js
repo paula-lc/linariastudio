@@ -4,6 +4,7 @@ import { PLAZAS_LIBRES, REGALO_MESES, MAESTRAS, DESCUENTO_DOS, precioMensual, pr
 import { t, traduce, euros } from '../src/i18n.js';
 import '../src/postal.js';
 import { iniciarNaipes } from '../src/naipes.js';
+import { iniciarPociones } from '../src/pociones.js';
 
 iniciarNaipes();
 
@@ -150,6 +151,7 @@ iniciarNaipes();
     const unidad = $('.precio__unidad');
     const resumen = $('.receta__maestra');
     const descuento = $('.precio__descuento');
+    const llenaPociones = iniciarPociones(recetario);
     const errMaestra = $('#error-maestra'), errCumple = $('#error-cumple');
     const completo = PLAZAS_LIBRES <= 0;
 
@@ -170,6 +172,7 @@ iniciarNaipes();
     const actualiza = (animar = true) => {
       const p = plan();
       recetario.dataset.plan = p;
+      llenaPociones(p);
       const esRegalo = regalo.checked;
       cajaMeses.hidden = !esRegalo;
       recetario.classList.toggle('es-regalo', esRegalo);
