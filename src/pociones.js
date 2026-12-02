@@ -15,6 +15,16 @@ export function iniciarPociones(raiz = document) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     capas.forEach(c => { const b = c.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
     const vacio = y1 + 2, lleno = y0 - (y1 - y0) * 0.04;
+
+    // tapón: gira desde el centro de su base y sube un 6 % del alto del dibujo al pasar por encima
+    const tapon = [...svg.querySelectorAll('[data-tapon]')];
+    if (tapon.length) {
+      let tx0 = Infinity, tx1 = -Infinity, ty1 = -Infinity;
+      tapon.forEach(t => { const b = t.getBBox(); tx0 = Math.min(tx0, b.x); tx1 = Math.max(tx1, b.x + b.width); ty1 = Math.max(ty1, b.y + b.height); });
+      const altoDibujo = svg.viewBox.baseVal.height;
+      svg.style.setProperty('--tapon-origen', `${((tx0 + tx1) / 2).toFixed(0)}px ${ty1.toFixed(0)}px`);
+      svg.style.setProperty('--tapon-sube', `${(-altoDibujo * 0.06).toFixed(0)}px`);
+    }
     nivel.setAttribute('y', vacio);
 
     // burbujas dentro del líquido (recortadas igual que él), justo encima de la última capa de líquido

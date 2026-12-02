@@ -785,13 +785,22 @@
 .maestras { min-width: 0; margin: 30px 0 0; padding: 0; border: 0; }
 .maestras__pregunta { display: block; width: 100%; margin: 0 0 6px; padding: 0; text-align: center; font-style: italic; font-size: 30px; line-height: 1.2; color: var(--granate); }
 .maestras__pociones, .maestras__opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 460px; margin-inline: auto; }
-.maestras__pociones { justify-items: center; align-items: end; margin-bottom: 4px; }
-/* pociones ilustradas (src: tus SVG); el JS sube el rectángulo .pocion__nivel que recorta el líquido */
-.pocion { display: block; width: min(96px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 6px 6px rgba(47, 42, 31, .18)); }
-.pocion--ambas { width: min(104px, 100%); }
-.pocion__etq { display: grid; justify-items: center; align-items: end; width: 100%; cursor: pointer; transition: translate .5s var(--muelle); }
-.pocion__etq:hover { translate: 0 -5px; }
-.pocion__etq:hover .pocion { animation: remueve .8s ease-in-out; transform-origin: 50% 90%; }
+.maestras__pociones { justify-items: center; align-items: end; margin-bottom: 4px; padding-top: 22px; }
+/* pociones ilustradas: el JS sube el rectángulo .pocion__nivel que recorta el líquido.
+   Las de los lados miden lo mismo de alto; la del centro, un poco más. */
+.pocion { display: block; width: auto; max-width: 100%; height: clamp(128px, 34vw, 176px); overflow: visible; filter: drop-shadow(0 6px 6px rgba(47, 42, 31, .18)); }
+.pocion--ambas { height: clamp(144px, 38vw, 198px); }
+.pocion__etq { display: grid; justify-items: center; align-items: end; width: 100%; cursor: pointer; }
+/* al pasar por encima: la poción flota y se destapa (el tapón sube y se inclina) */
+.pocion [data-tapon] {
+  transform-box: view-box;
+  transform-origin: var(--tapon-origen, 50% 25%);
+  transition: transform .45s var(--sale);
+}
+.pocion--driade { --tapon-giro: 12deg; }
+.pocion__etq:hover .pocion { animation: flota-pocion 2.6s ease-in-out infinite; }
+.pocion__etq:hover .pocion [data-tapon] { transform: translate(0, var(--tapon-sube, -120px)) rotate(var(--tapon-giro, -12deg)); transition: transform .8s var(--muelle); }
+@keyframes flota-pocion { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 -12px; } }
 .pocion__burbuja { fill: rgba(255, 255, 255, .75); opacity: 0; }
 .pocion.is-llena .pocion__burbuja { animation: burbuja 2.6s ease-in infinite; animation-delay: var(--retardo, 0s); }
 @keyframes burbuja { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: 0 var(--sube, -300px); } }
