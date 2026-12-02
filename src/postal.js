@@ -1,6 +1,8 @@
 // La postal de contacto: desplegable accesible del asunto, validación y envío.
 // Se usa en la portada, en Eventos y en Editorial.
-import { FORMULARIO_URL, MESES } from './config.js';
+import { FORMULARIO_URL } from './config.js';
+import { t } from './i18n.js';
+import { nombreMes } from './comun.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -15,7 +17,10 @@ function listas() {
     const marca = i => { activa = (i + ops.length) % ops.length; ops.forEach((o, k) => o.classList.toggle('is-activa', k === activa)); caja.setAttribute('aria-activedescendant', ops[activa].id); };
     const abre = () => { caja.hidden = false; requestAnimationFrame(() => lista.classList.add('is-abierta')); boton.setAttribute('aria-expanded', 'true'); marca(ops.findIndex(o => o.getAttribute('aria-selected') === 'true')); caja.focus(); };
     const cierra = (devolver = true) => { lista.classList.remove('is-abierta'); boton.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!lista.classList.contains('is-abierta')) caja.hidden = true; }, 260); if (devolver) boton.focus(); };
-    const elige = (i, devolver = true) => { ops.forEach((o, k) => o.setAttribute('aria-selected', k === i)); valor.textContent = oculto.value = ops[i].dataset.valor; cierra(devolver); };
+    // el asunto se envía en castellano; lo que se ve, en el idioma activo
+    const elige = (i, devolver = true) => { ops.forEach((o, k) => o.setAttribute('aria-selected', k === i)); oculto.value = ops[i].dataset.valor; valor.textContent = t(oculto.value); cierra(devolver); };
+    valor.textContent = t(oculto.value);
+    addEventListener('idioma', () => { valor.textContent = t(oculto.value); });
     boton.addEventListener('click', () => (lista.classList.contains('is-abierta') ? cierra() : abre()));
     boton.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); abre(); } });
     ops.forEach((o, i) => { o.addEventListener('click', () => elige(i)); o.addEventListener('pointermove', () => marca(i)); });
@@ -41,8 +46,9 @@ function postal() {
   const nota = $('#postal-nota'), nombre = $('#postal-nombre'), email = $('#postal-email');
   const firma = $('.postal__firma'), fecha = $('.postal__fecha'), hecho = $('.postal__hecho'), marco = $('.postal__marco');
   const enviar = $('.postal__enviar .boton', form);
-  const ponFecha = () => { const d = new Date(); fecha.textContent = `A ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
+  const ponFecha = () => { const d = new Date(); fecha.textContent = t('A {d} de {mes} de {a}', { d: d.getDate(), mes: nombreMes(d.getMonth() + 1), a: d.getFullYear() }); };
   ponFecha();
+  addEventListener('idioma', ponFecha);
   // la firma de la carta se escribe sola con el nombre del remite
   nombre.addEventListener('input', () => { firma.textContent = nombre.value.trim(); });
   const campos = [[nota, 'error-nota', v => v.trim()], [nombre, 'error-nombre', v => v.trim()], [email, 'error-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]];
@@ -67,13 +73,13 @@ function postal() {
     });
     if (primero) { primero.focus(); return; }
 
-    const gracias = `Gracias, ${nombre.value.trim()}. Te contestaremos a ${email.value.trim()}.`;
+    const gracias = t('Gracias, {nombre}. Te contestaremos a {correo}.', { nombre: nombre.value.trim(), correo: email.value.trim() });
     const aviso = $('.postal__aviso');
     // sin servicio de formularios configurado, la postal se queda en modo de prueba
     if (!FORMULARIO_URL) { aviso.hidden = false; sella(gracias); return; }
 
     enviar.disabled = true;
-    enviar.textContent = 'Sellando…';
+    enviar.textContent = t('Sellando…');
     try {
       const r = await fetch(FORMULARIO_URL, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
@@ -83,7 +89,7 @@ function postal() {
       $('#error-envio').hidden = false;
     } finally {
       enviar.disabled = false;
-      enviar.textContent = 'Sellar y enviar';
+      enviar.textContent = t('Sellar y enviar');
     }
   });
   $('[data-otra]', form).addEventListener('click', () => {

@@ -1,5 +1,8 @@
 // Lo que comparten todas las páginas: cabecera, menús, cesta lateral y carta de bienvenida.
-import { PLAZAS_LIBRES, euros } from './config.js';
+import { PLAZAS_LIBRES, MAESTRAS } from './config.js';
+import { t, traduce, cambiaIdioma, idioma as idiomaActual, euros } from './i18n.js';
+
+export { t, traduce };
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, c = document) => c.querySelector(s);
@@ -73,16 +76,23 @@ function desplegables() {
   document.addEventListener('pointerdown', e => todos.forEach(d => { if (!d.contains(e.target)) cierra(d); }));
 }
 
-/* ---------- Idioma ---------- */
+/* ---------- Idioma: castellano, català, euskara ---------- */
+function marcaIdioma() {
+  $$('[data-lang]').forEach(b => {
+    const activo = b.dataset.lang === idiomaActual();
+    b.classList.toggle('is-activo', activo);
+    b.setAttribute('aria-pressed', activo);
+  });
+}
 function idioma() {
-  $$('[data-lang="ca"]').forEach(b => b.addEventListener('click', () => {
-    $$('.idioma__aviso').forEach(a => {
-      a.textContent = 'Aviat en català';
-      a.classList.add('is-visible');
-      clearTimeout(a._t);
-      a._t = setTimeout(() => a.classList.remove('is-visible'), 2400);
-    });
-  }));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]');
+    if (!b) return;
+    cambiaIdioma(b.dataset.lang);
+    const d = b.closest('.desplegable');
+    if (d) { d.classList.remove('is-abierto'); $('.desplegable__btn', d).setAttribute('aria-expanded', 'false'); }
+  });
+  addEventListener('idioma', marcaIdioma);
 }
 
 /* ---------- Menú móvil: un panel que baja desde la barra ---------- */
@@ -98,9 +108,9 @@ function menuMovil() {
       <ul class="menu-movil__servicios">${servicios}</ul>
       <ul class="menu-movil__lista">${sueltos}</ul>
       <div class="menu-movil__idioma" role="group" aria-label="Idioma">
-        <button type="button" class="is-activo" aria-pressed="true">Castellano</button>
-        <button type="button" data-lang="ca" aria-pressed="false">Català</button>
-        <span class="idioma__aviso" role="status" aria-live="polite"></span>
+        <button type="button" data-lang="es" lang="es" aria-pressed="true">Castellano</button>
+        <button type="button" data-lang="ca" lang="ca" aria-pressed="false">Català</button>
+        <button type="button" data-lang="eu" lang="eu" aria-pressed="false">Euskara</button>
       </div>
     </nav>`);
   const panel = $('#menu-movil');
@@ -108,13 +118,13 @@ function menuMovil() {
     panel.hidden = false;
     requestAnimationFrame(() => panel.classList.add('is-abierto'));
     boton.setAttribute('aria-expanded', 'true');
-    boton.setAttribute('aria-label', 'Cerrar el menú');
+    boton.setAttribute('aria-label', t('Cerrar el menú'));
     document.body.classList.add('menu-abierto');
   };
   const cierra = devolver => {
     panel.classList.remove('is-abierto');
     boton.setAttribute('aria-expanded', 'false');
-    boton.setAttribute('aria-label', 'Abrir el menú');
+    boton.setAttribute('aria-label', t('Abrir el menú'));
     document.body.classList.remove('menu-abierto');
     setTimeout(() => { if (!panel.classList.contains('is-abierto')) panel.hidden = true; }, 380);
     if (devolver) boton.focus();
@@ -133,21 +143,44 @@ const romano = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'
 const escapa = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(cesta)); } catch (_) {} };
 
+// nombre del mes del cumpleaños (1-12) en el idioma activo, en minúscula
+const MESES_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+export const nombreMes = i => t(MESES_ES[i - 1] || '').toLocaleLowerCase();
+
+/** Nombre y detalle de un artículo de la cesta, en el idioma activo. */
+export function textoItem(it) {
+  const quien = it.plan ? t(MAESTRAS[it.plan].nombre) : '';
+  const reserva = it.reserva ? t(' · reserva para el mes que viene') : '';
+  if (it.tipo === 'club') return { nombre: t('Mail Club · {quien}', { quien }), detalle: t('Tu cumpleaños: {mes}', { mes: nombreMes(it.cumple) }) + reserva };
+  if (it.tipo === 'regalo') return {
+    nombre: it.meses === 1 ? t('Regalo · 1 mes · {quien}', { quien }) : t('Regalo · {n} meses · {quien}', { n: it.meses, quien }),
+    detalle: t('Cumpleaños de quien lo recibe: {mes}', { mes: nombreMes(it.cumple) }) + reserva,
+  };
+  if (it.tipo === 'mes') return { nombre: t('Carta de {mes} · {quien}', { mes: t(it.mes).toLocaleLowerCase(), quien }), detalle: t(it.tema) };
+  return { nombre: it.nombre, detalle: it.detalle };
+}
+
+const mayuscula = s => (s ? s[0].toLocaleUpperCase() + s.slice(1) : s);
+
 function pintaCesta() {
-  lista.innerHTML = cesta.map((it, i) => `
+  lista.innerHTML = cesta.map((it, i) => {
+    const { nombre: n, detalle } = textoItem(it);
+    const nombre = mayuscula(n);
+    return `
     <li style="--i:${i}" data-id="${escapa(it.id)}">
-      <p class="cajon__cap">Capítulo ${romano(i)}</p>
-      <p class="cajon__linea"><span class="cajon__nombre">${escapa(it.nombre)}${it.cant > 1 ? ' ×' + it.cant : ''}</span><span class="cajon__puntos" aria-hidden="true"></span><span class="cajon__precio">${euros(it.precio * it.cant)} €${it.unico ? '' : '/mes'}</span></p>
-      ${it.detalle ? `<p class="cajon__detalle">${escapa(it.detalle)}</p>` : ''}
-      <button class="cajon__quitar" type="button">Quitar<span class="sr"> ${escapa(it.nombre)}</span></button>
-    </li>`).join('');
+      <p class="cajon__cap">${t('Capítulo {n}', { n: romano(i) })}</p>
+      <p class="cajon__linea"><span class="cajon__nombre">${escapa(nombre)}${it.cant > 1 ? ' ×' + it.cant : ''}</span><span class="cajon__puntos" aria-hidden="true"></span><span class="cajon__precio">${euros(it.precio * it.cant)} €${it.unico ? '' : t('/mes')}</span></p>
+      ${detalle ? `<p class="cajon__detalle">${escapa(detalle)}</p>` : ''}
+      <button class="cajon__quitar" type="button">${t('Quitar')}<span class="sr"> ${escapa(nombre)}</span></button>
+    </li>`;
+  }).join('');
   const total = cesta.reduce((s, it) => s + it.precio * it.cant, 0);
   const alMes = cesta.filter(it => !it.unico).reduce((s, it) => s + it.precio * it.cant, 0);
   const unaVez = total - alMes;
   $('.cajon__suma', cajon).textContent = euros(+total.toFixed(2)) + ' €';
   $('.cajon__desglose', cajon).textContent = alMes && unaVez
-    ? `${euros(+alMes.toFixed(2))} € al mes + ${euros(+unaVez.toFixed(2))} € de pago único`
-    : alMes ? 'al mes' : unaVez ? 'pago único' : '';
+    ? t('{mes} € al mes + {unico} € de pago único', { mes: euros(+alMes.toFixed(2)), unico: euros(+unaVez.toFixed(2)) })
+    : alMes ? t('al mes') : unaVez ? t('pago único') : '';
   const n = cesta.reduce((s, it) => s + it.cant, 0);
   nums.forEach(el => { el.textContent = n; });
   cajon.classList.toggle('tiene', cesta.length > 0);
@@ -185,7 +218,7 @@ function montaCesta() {
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.2c4 3.6 7.4 7.4 11 11.4M15.6 4.4c-3.9 3.7-7.3 7.4-11.2 11.2"/></svg>
         </button>
       </header>
-      <ol class="cajon__lista"></ol>
+      <ol class="cajon__lista" data-i18n-skip></ol>
       <div class="cajon__vacio">
         <svg class="cajon__ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
         <p>Esta historia está por escribir.</p>
@@ -193,8 +226,8 @@ function montaCesta() {
         <a class="boton" href="${aRecetario()}">Elegir mis cartas</a>
       </div>
       <footer class="cajon__pie">
-        <p class="cajon__total"><span>Precio final</span><span class="cajon__puntos" aria-hidden="true"></span><span class="cajon__suma">0 €</span></p>
-        <p class="cajon__desglose"></p>
+        <p class="cajon__total"><span>Precio final</span><span class="cajon__puntos" aria-hidden="true"></span><span class="cajon__suma" data-i18n-skip>0 €</span></p>
+        <p class="cajon__desglose" data-i18n-skip></p>
         <p class="cajon__envio">Gastos de envío e impuestos incluidos</p>
         <a class="boton boton--ancho" href="#pagar">Pasar página</a>
       </footer>
@@ -205,7 +238,7 @@ function montaCesta() {
   try { cesta = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (_) { cesta = []; }
   // fuera lo que se guardó con el formato anterior (precios viejos y la carta por encargo, ya retirada)
   const antes = cesta.length;
-  cesta = cesta.filter(it => it && it.v === 2);
+  cesta = cesta.filter(it => it && it.v >= 2);
   if (cesta.length !== antes) guarda();
   pintaCesta();
 
@@ -228,6 +261,7 @@ function montaCesta() {
   });
   // si otra pestaña cambia la cesta, esta se entera
   addEventListener('storage', e => { if (e.key === CLAVE) { try { cesta = JSON.parse(e.newValue) || []; } catch (_) { cesta = []; } pintaCesta(); } });
+  addEventListener('idioma', pintaCesta);
 }
 
 const salta = () => nums.forEach(n => { n.classList.remove('is-salta'); void n.offsetWidth; n.classList.add('is-salta'); });
@@ -252,10 +286,11 @@ function vuela(desde, fin) {
 
 /**
  * Añade un artículo a la cesta y abre el cajón.
- * item: { id, nombre, precio, unico?, detalle?, cumple? } — las suscripciones (id "club-…") son excluyentes.
+ * item: { id, tipo: 'club'|'regalo'|'mes', plan, precio, unico?, meses?, cumple? (1-12), mes?, tema?, reserva? }
+ * Los textos se escriben al pintar, en el idioma activo. Las suscripciones (id "club-…") son excluyentes.
  */
 export function anadirACesta(item, desde) {
-  const p = { ...item, v: 2 };
+  const p = { ...item, v: 3 };
   const ya = cesta.find(it => it.id === p.id);
   if (ya) { if (p.unico) ya.cant++; else Object.assign(ya, p, { cant: 1 }); }
   else {
@@ -272,7 +307,6 @@ function bienvenida() {
   let vista = false;
   try { vista = !!localStorage.getItem(CLAVE_B); } catch (_) { vista = true; }
   if (vista || !('HTMLDialogElement' in window)) return;
-  const plazas = PLAZAS_LIBRES > 0 ? `Quedan <strong>${PLAZAS_LIBRES}</strong> plazas este mes.` : 'Este mes ya no quedan plazas: puedes reservar la tuya para el siguiente.';
   document.body.insertAdjacentHTML('beforeend', `
     <dialog class="bienvenida" id="bienvenida" aria-labelledby="bienvenida-titulo">
       <div class="bienvenida__carta">
@@ -283,7 +317,7 @@ function bienvenida() {
         <p class="antetitulo">Mail Club · Linaria Studio</p>
         <h2 class="bienvenida__titulo" id="bienvenida-titulo" tabindex="-1" autofocus>Suscríbete y recibe <em>cartas desde el bosque</em></h2>
         <svg class="bienvenida__ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
-        <p class="bienvenida__texto">Una vez al mes, una bruja o una dríade te escriben a mano desde su rincón del bosque. ${plazas}</p>
+        <p class="bienvenida__texto" data-i18n-skip></p>
         <div class="bienvenida__botones">
           <a class="boton" href="${aRecetario()}" data-cierra>Elegir mis cartas</a>
           <button class="enlace" type="button" data-cierra>Ahora no</button>
@@ -291,6 +325,14 @@ function bienvenida() {
       </div>
     </dialog>`);
   const d = $('#bienvenida');
+  const pintaTexto = () => {
+    const plazas = PLAZAS_LIBRES > 0
+      ? t('Quedan <strong>{n}</strong> plazas este mes.', { n: PLAZAS_LIBRES })
+      : t('Este mes ya no quedan plazas: puedes reservar la tuya para el siguiente.');
+    $('.bienvenida__texto', d).innerHTML = t('Una vez al mes, una bruja o una dríade te escriben a mano desde su rincón del bosque.') + ' ' + plazas;
+  };
+  pintaTexto();
+  addEventListener('idioma', pintaTexto);
   const cierra = () => {
     d.classList.remove('is-abierto');
     setTimeout(() => d.close(), reduce ? 0 : 320);
@@ -317,6 +359,8 @@ export function iniciarComun() {
   idioma();
   montaCesta();
   bienvenida();
+  traduce();
+  marcaIdioma();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('listo')));
 }
 iniciarComun();

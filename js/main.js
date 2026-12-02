@@ -1,8 +1,10 @@
 /* Linaria Studio · interacciones de la portada */
 import { anadirACesta } from '../src/comun.js';
-import { PLAZAS_LIBRES, REGALO_MESES, MAESTRAS, MESES, precioMensual, precioRegalo, euros } from '../src/config.js';
+import { PLAZAS_LIBRES, REGALO_MESES, MAESTRAS, DESCUENTO_DOS, precioMensual, precioRegalo, descuentoRegalo } from '../src/config.js';
+import { t, traduce, euros } from '../src/i18n.js';
 import '../src/postal.js';
 import { iniciarNaipes } from '../src/naipes.js';
+import { iniciarPociones } from '../src/pociones.js';
 
 iniciarNaipes();
 
@@ -35,7 +37,7 @@ iniciarNaipes();
     escena.dataset.estado = s;
     const abierto = s === 'abierto';
     sobre.setAttribute('aria-expanded', abierto);
-    sobre.setAttribute('aria-label', abierto ? 'Cerrar el sobre' : 'Abrir el sobre');
+    sobre.setAttribute('aria-label', abierto ? t('Cerrar el sobre') : t('Abrir el sobre'));
     if (!abierto) {
       objetos.forEach(o => { o.querySelector('.objeto__in').style.cssText = ''; o.classList.remove('is-arriba'); o.style.zIndex = ''; });
       $$('.etiqueta', escena).forEach(et => { et.style.removeProperty('--dx'); et.style.removeProperty('--dy'); et.style.zIndex = ''; });
@@ -148,15 +150,20 @@ iniciarNaipes();
     const cifra = $('.precio__cifra');
     const unidad = $('.precio__unidad');
     const resumen = $('.receta__maestra');
+    const descuento = $('.precio__descuento');
+    const llenaPociones = iniciarPociones(recetario);
     const errMaestra = $('#error-maestra'), errCumple = $('#error-cumple');
     const completo = PLAZAS_LIBRES <= 0;
 
     // plazas: el número vive en src/config.js
-    $$('.plazas__num').forEach(n => { n.textContent = PLAZAS_LIBRES; });
+    const pintaPlazas = () => {
+      $('.plazas__si').innerHTML = t('Quedan <strong class="plazas__num">{n}</strong> plazas disponibles este mes', { n: PLAZAS_LIBRES });
+      if (completo) $('.receta__anadir').textContent = t('Reservar mi plaza');
+    };
     recetario.classList.toggle('is-completo', completo);
-    if (completo) $('.receta__anadir').textContent = 'Reservar mi plaza';
+    pintaPlazas();
 
-    // los meses del regalo salen de la configuración (3, 6, 12)
+    // los meses del regalo salen de la configuración (1, 3, 6, 12)
     $$('input[name="meses"]').forEach(r => { if (!REGALO_MESES.includes(+r.value)) r.closest('label').remove(); });
 
     const plan = () => radios.find(r => r.checked)?.value || '';
@@ -165,18 +172,31 @@ iniciarNaipes();
     const actualiza = (animar = true) => {
       const p = plan();
       recetario.dataset.plan = p;
+      llenaPociones(p);
       const esRegalo = regalo.checked;
       cajaMeses.hidden = !esRegalo;
       recetario.classList.toggle('es-regalo', esRegalo);
-      const mensual = precioMensual(p || 'bruja');
-      const precio = esRegalo ? precioRegalo(mensual, meses()) : mensual;
+      const n = meses();
+      const precio = esRegalo ? precioRegalo(p || 'bruja', n) : precioMensual(p || 'bruja');
       const texto = euros(precio);
       if (cifra.textContent !== texto) {
         cifra.textContent = texto;
         if (animar) { cifra.classList.remove('is-cambia'); void cifra.offsetWidth; cifra.classList.add('is-cambia'); }
       }
-      unidad.textContent = esRegalo ? `pago único · ${meses()} meses` : 'al mes';
-      resumen.textContent = p ? MAESTRAS[p].nombre : 'aún sin elegir';
+      unidad.textContent = !esRegalo ? t('al mes') : n === 1 ? t('pago único · 1 mes') : t('pago único · {n} meses', { n });
+      // descuento de cada duración del regalo, junto a su botón
+      $$('input[name="meses"]').forEach(r => {
+        const dto = descuentoRegalo(p || 'bruja', +r.value);
+        r.closest('label').querySelector('.chip__dto').textContent = dto ? `−${Math.round(dto * 100)} %` : '';
+      });
+      const dto = esRegalo ? descuentoRegalo(p || 'bruja', n) : (p === 'ambas' ? DESCUENTO_DOS : 0);
+      const pct = Math.round(dto * 100);
+      descuento.textContent = !dto ? ''
+        : !esRegalo ? t('−{pct} % por recibir las cartas de las dos', { pct })
+        : p === 'ambas' ? (n === 1 ? t('−{pct} % por regalar las cartas de las dos durante 1 mes', { pct }) : t('−{pct} % por regalar las cartas de las dos durante {n} meses', { pct, n }))
+        : t('−{pct} % por regalar {n} meses', { pct, n });
+      descuento.hidden = !dto;
+      resumen.textContent = p ? t(MAESTRAS[p].nombre) : t('aún sin elegir');
       resumen.classList.toggle('is-vacio', !p);
       if (p) errMaestra.hidden = true;
     };
@@ -188,6 +208,7 @@ iniciarNaipes();
     $$('input[name="meses"]').forEach(r => r.addEventListener('change', () => actualiza()));
     cumple.addEventListener('change', () => { if (cumple.value) { errCumple.hidden = true; cumple.removeAttribute('aria-invalid'); } });
     actualiza(false);
+    addEventListener('idioma', () => { pintaPlazas(); actualiza(false); });
 
     // "Elegir sus cartas" en las fichas: marca a la maestra y baja al recetario
     $$('[data-elegir]').forEach(a => a.addEventListener('click', () => {
@@ -204,19 +225,15 @@ iniciarNaipes();
       if (!p) { radios[0].focus(); radios[0].closest('.maestras').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
       if (!cumple.value) { cumple.focus(); return; }
 
-      const mes = MESES[+cumple.value - 1];
-      const mensual = precioMensual(p);
-      const quien = MAESTRAS[p].nombre;
-      const reserva = completo ? ' · reserva para el mes que viene' : '';
+      const mesCumple = +cumple.value;
       const item = regalo.checked
-        ? { id: `regalo-${p}-${meses()}-${cumple.value}`, nombre: `Regalo · ${meses()} meses · ${quien}`, precio: precioRegalo(mensual, meses()), unico: true, plan: p, meses: meses(), cumple: mes, detalle: `Cumpleaños de quien lo recibe: ${mes}${reserva}` }
-        : { id: `club-${p}`, nombre: `Mail Club · ${quien}`, precio: mensual, plan: p, cumple: mes, detalle: `Tu cumpleaños: ${mes}${reserva}` };
+        ? { id: `regalo-${p}-${meses()}-${mesCumple}`, tipo: 'regalo', plan: p, meses: meses(), cumple: mesCumple, precio: precioRegalo(p, meses()), unico: true, reserva: completo }
+        : { id: `club-${p}`, tipo: 'club', plan: p, cumple: mesCumple, precio: precioMensual(p), reserva: completo };
       anadirACesta(item, $('.receta__anadir'));
     });
   }
 
   /* ---------- Revelado al hacer scroll ---------- */
-  $$('.titulo').forEach(t => { t.innerHTML = '<span class="titulo__texto">' + t.innerHTML + '</span>'; });
   const grupos = new Map();
   $$('.revela').forEach(el => {
     const padre = el.parentElement;
@@ -328,4 +345,6 @@ iniciarNaipes();
     });
   });
 
+  traduce();
+  addEventListener('idioma', () => estado(escena.dataset.estado));
 })();

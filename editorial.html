@@ -26,7 +26,7 @@
       </button>
       <nav class="nav nav--izq" aria-label="Principal">
         <div class="desplegable desplegable--servicios">
-          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-servicios">Servicios<svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-servicios"><span>Servicios</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
           <ul class="desplegable__menu" id="menu-servicios">
             <li><a href="index.html#recetario">Mail Club</a></li>
             <li><a href="eventos.html">Eventos</a></li>
@@ -44,12 +44,12 @@
       <nav class="nav nav--der" aria-label="Secundaria">
         <a class="nav__link" href="index.html#remitentes">Sobre nosotras</a>
         <div class="desplegable desplegable--idioma">
-          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-idioma">Idioma<svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-idioma"><span>Idioma</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
           <ul class="desplegable__menu" id="menu-idioma">
-            <li><button type="button" class="is-activo" aria-pressed="true">Castellano</button></li>
-            <li><button type="button" data-lang="ca" aria-pressed="false">Català</button></li>
+            <li><button type="button" data-lang="es" lang="es" class="is-activo" aria-pressed="true">Castellano</button></li>
+            <li><button type="button" data-lang="ca" lang="ca" aria-pressed="false">Català</button></li>
+            <li><button type="button" data-lang="eu" lang="eu" aria-pressed="false">Euskara</button></li>
           </ul>
-          <span class="idioma__aviso" role="status" aria-live="polite"></span>
         </div>
         <button class="nav__link cesta__btn" type="button" aria-haspopup="dialog" aria-controls="cesta" aria-expanded="false">
           <svg class="cesta__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.4c4.6-.3 9-.2 13.6.1l-1.1 11.3c-3.8.3-7.6.3-11.4 0z"/><path d="M8.8 8.2c-.2-3 1.2-4.9 3.2-4.9s3.4 1.9 3.2 4.9"/></svg>
@@ -107,7 +107,7 @@
                 placeholder="Una propuesta, una duda o un simple saludo."
                 aria-describedby="error-nota"></textarea>
               <p class="postal__error" id="error-nota" hidden>Escribe unas líneas antes de sellarla.</p>
-              <p class="postal__despedida">Con cariño,<span class="postal__firma" aria-hidden="true"></span></p>
+              <p class="postal__despedida"><span>Con cariño,</span><span class="postal__firma" aria-hidden="true" data-i18n-skip></span></p>
             </div>
 
             <span class="postal__division" aria-hidden="true"></span>
@@ -157,14 +157,14 @@
                 <div class="lista">
                   <input type="hidden" name="asunto" value="un proyecto editorial">
                   <button class="lista__boton" type="button" id="postal-tema" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="postal-tema-etq postal-tema">
-                    <span class="lista__valor">un proyecto editorial</span>
+                    <span class="lista__valor" data-i18n-skip>un proyecto editorial</span>
                     <svg class="lista__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg>
                   </button>
                   <ul class="lista__opciones" role="listbox" tabindex="-1" aria-labelledby="postal-tema-etq" hidden><li role="option" id="tema-op0" aria-selected="false" data-valor="el Mail Club"><span class="lista__lacre" aria-hidden="true"></span>el Mail Club</li><li role="option" id="tema-op1" aria-selected="false" data-valor="un evento"><span class="lista__lacre" aria-hidden="true"></span>un evento</li><li role="option" id="tema-op2" aria-selected="true" data-valor="un proyecto editorial"><span class="lista__lacre" aria-hidden="true"></span>un proyecto editorial</li><li role="option" id="tema-op3" aria-selected="false" data-valor="la tienda"><span class="lista__lacre" aria-hidden="true"></span>la tienda</li><li role="option" id="tema-op4" aria-selected="false" data-valor="otra cosa"><span class="lista__lacre" aria-hidden="true"></span>otra cosa</li></ul>
                 </div>
               </div>
 
-              <p class="postal__fecha" aria-live="off"></p>
+              <p class="postal__fecha" aria-live="off" data-i18n-skip></p>
 
               <p class="postal__error" id="error-envio" role="alert" hidden>No hemos podido enviar la postal. Prueba otra vez o escríbenos a hola@linariastudio.com.</p>
               <div class="postal__enviar">
@@ -176,7 +176,7 @@
           <!-- confirmación -->
           <div class="postal__hecho" hidden>
             <p class="postal__estampa"><span>Correo lento</span>Postal sellada</p>
-            <p class="postal__gracias"></p>
+            <p class="postal__gracias" data-i18n-skip></p>
             <p class="postal__aviso">Versión de prueba: esta postal todavía no se envía de verdad.</p>
             <button class="boton boton--claro" type="button" data-otra>Escribir otra postal</button>
           </div>
