@@ -26,7 +26,7 @@
       </button>
       <nav class="nav nav--izq" aria-label="Principal">
         <div class="desplegable desplegable--servicios">
-          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-servicios">Servicios<svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-servicios"><span>Servicios</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
           <ul class="desplegable__menu" id="menu-servicios">
             <li><a href="#recetario">Mail Club</a></li>
             <li><a href="eventos.html">Eventos</a></li>
@@ -44,12 +44,12 @@
       <nav class="nav nav--der" aria-label="Secundaria">
         <a class="nav__link" href="#remitentes">Sobre nosotras</a>
         <div class="desplegable desplegable--idioma">
-          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-idioma">Idioma<svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-idioma"><span>Idioma</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
           <ul class="desplegable__menu" id="menu-idioma">
-            <li><button type="button" class="is-activo" aria-pressed="true">Castellano</button></li>
-            <li><button type="button" data-lang="ca" aria-pressed="false">Català</button></li>
+            <li><button type="button" data-lang="es" lang="es" class="is-activo" aria-pressed="true">Castellano</button></li>
+            <li><button type="button" data-lang="ca" lang="ca" aria-pressed="false">Català</button></li>
+            <li><button type="button" data-lang="eu" lang="eu" aria-pressed="false">Euskara</button></li>
           </ul>
-          <span class="idioma__aviso" role="status" aria-live="polite"></span>
         </div>
         <button class="nav__link cesta__btn" type="button" aria-haspopup="dialog" aria-controls="cesta" aria-expanded="false">
           <svg class="cesta__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.4c4.6-.3 9-.2 13.6.1l-1.1 11.3c-3.8.3-7.6.3-11.4 0z"/><path d="M8.8 8.2c-.2-3 1.2-4.9 3.2-4.9s3.4 1.9 3.2 4.9"/></svg>
@@ -439,9 +439,9 @@
 
             <form class="suscripcion" id="suscripcion" novalidate>
               <h3 class="receta__titulo">Elige tu suscripción</h3>
-              <p class="plazas" role="status"><span class="plazas__si">Quedan <strong class="plazas__num">30</strong> plazas disponibles este mes</span><span class="plazas__no">Este mes no quedan plazas: reserva la tuya para el siguiente</span></p>
+              <p class="plazas" role="status"><span class="plazas__si" data-i18n-skip>Quedan <strong class="plazas__num">30</strong> plazas disponibles este mes</span><span class="plazas__no">Este mes no quedan plazas: reserva la tuya para el siguiente</span></p>
 
-              <p class="receta__linea"><span>Quién te escribe</span><span class="receta__puntos" aria-hidden="true"></span><output class="receta__maestra is-vacio" for="suscripcion">aún sin elegir</output></p>
+              <p class="receta__linea"><span>Quién te escribe</span><span class="receta__puntos" aria-hidden="true"></span><output class="receta__maestra is-vacio" for="suscripcion" data-i18n-skip>aún sin elegir</output></p>
 
               <label class="casilla">
                 <input type="checkbox" id="para-regalar" name="regalo">
@@ -450,9 +450,10 @@
               </label>
               <fieldset class="regalo__meses" hidden>
                 <legend>Único pago</legend>
-                <label class="chip"><input type="radio" name="meses" value="3" checked><span>3 meses</span></label>
-                <label class="chip"><input type="radio" name="meses" value="6"><span>6 meses</span></label>
-                <label class="chip"><input type="radio" name="meses" value="12"><span>12 meses</span></label>
+                <label class="chip"><input type="radio" name="meses" value="1" checked><span><span class="chip__meses">1 mes</span><small class="chip__dto" data-i18n-skip></small></span></label>
+                <label class="chip"><input type="radio" name="meses" value="3"><span><span class="chip__meses">3 meses</span><small class="chip__dto" data-i18n-skip></small></span></label>
+                <label class="chip"><input type="radio" name="meses" value="6"><span><span class="chip__meses">6 meses</span><small class="chip__dto" data-i18n-skip></small></span></label>
+                <label class="chip"><input type="radio" name="meses" value="12"><span><span class="chip__meses">12 meses</span><small class="chip__dto" data-i18n-skip></small></span></label>
               </fieldset>
 
               <div class="campo">
@@ -467,9 +468,9 @@
               </div>
 
               <div class="receta__precio">
-                <p class="precio"><span class="precio__cifra">14</span> € <span class="precio__unidad">al mes</span></p>
+                <p class="precio"><span class="precio__cifra" data-i18n-skip>14</span> € <span class="precio__unidad" data-i18n-skip>al mes</span></p>
                 <p class="precio__nota">Gastos de envío incluidos e impuestos incluidos</p>
-                <p class="precio__descuento">−12 % por recibir las cartas de las dos</p>
+                <p class="precio__descuento" data-i18n-skip>−12 % por recibir las cartas de las dos</p>
               </div>
               <button class="boton boton--ancho receta__anadir" type="submit">Añadir a la cesta</button>
             </form>
@@ -588,7 +589,7 @@
           <details class="revela"><summary>¿Puedo recibir las cartas de las dos?</summary><div class="acordeon__r"><p>Sí. Escoge «Las dos» al preparar la receta de tu suscripción y recibirás las dos propuestas del mes. Además añadimos un 12% de descuento automáticamente al seleccionar ambas.</p></div></details>
           <details class="revela"><summary>¿Puedo pausarlo en cualquier momento?</summary><div class="acordeon__r"><p>Sí, nuestro mail club es sin permanencia. Si cancelas antes del día 5, no se te cobrará el mes.</p></div></details>
           <details class="revela"><summary>¿Qué encuentro en mi primera carta?</summary><div class="acordeon__r"><p>Una carta, una postal ilustrada, una pegatina, una actividad y recibirás tu cartilla de aprendiz con la ficha de personaje elegido por el reverso. Guarda la cartilla para añadir las mini pegatinas de las siguientes entregas y conseguir un regalo al completar 6 meses.</p></div></details>
-          <details class="revela"><summary>¿Puedo regalar una suscripción?</summary><div class="acordeon__r"><p>Sí. Marca «Para regalar» al preparar la receta y escoge una duración, 3, 6 o 12 meses y el personaje que escribirá a esa persona.</p></div></details>
+          <details class="revela"><summary>¿Puedo regalar una suscripción?</summary><div class="acordeon__r"><p>Sí. Marca «Para regalar» al preparar la receta y escoge una duración, 1, 3, 6 o 12 meses y el personaje que escribirá a esa persona.</p></div></details>
           <details class="revela"><summary>¿Puedo consultar el estado de mi carta?</summary><div class="acordeon__r"><p>No, las cartas se envían con sello ordinario por lo que no llevan número de seguimiento. Para cualquier duda, puedes escribirnos a través del formulario al final de la página o a <a href="mailto:hola@linariastudio.com">hola@linariastudio.com</a>.</p></div></details>
         </div>
       </div>
@@ -648,7 +649,7 @@
                 placeholder="Una propuesta, una duda o un simple saludo."
                 aria-describedby="error-nota"></textarea>
               <p class="postal__error" id="error-nota" hidden>Escribe unas líneas antes de sellarla.</p>
-              <p class="postal__despedida">Con cariño,<span class="postal__firma" aria-hidden="true"></span></p>
+              <p class="postal__despedida"><span>Con cariño,</span><span class="postal__firma" aria-hidden="true" data-i18n-skip></span></p>
             </div>
 
             <span class="postal__division" aria-hidden="true"></span>
@@ -698,14 +699,14 @@
                 <div class="lista">
                   <input type="hidden" name="asunto" value="el Mail Club">
                   <button class="lista__boton" type="button" id="postal-tema" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="postal-tema-etq postal-tema">
-                    <span class="lista__valor">el Mail Club</span>
+                    <span class="lista__valor" data-i18n-skip>el Mail Club</span>
                     <svg class="lista__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg>
                   </button>
                   <ul class="lista__opciones" role="listbox" tabindex="-1" aria-labelledby="postal-tema-etq" hidden><li role="option" id="tema-op0" aria-selected="true" data-valor="el Mail Club"><span class="lista__lacre" aria-hidden="true"></span>el Mail Club</li><li role="option" id="tema-op1" aria-selected="false" data-valor="un evento"><span class="lista__lacre" aria-hidden="true"></span>un evento</li><li role="option" id="tema-op2" aria-selected="false" data-valor="un proyecto editorial"><span class="lista__lacre" aria-hidden="true"></span>un proyecto editorial</li><li role="option" id="tema-op3" aria-selected="false" data-valor="la tienda"><span class="lista__lacre" aria-hidden="true"></span>la tienda</li><li role="option" id="tema-op4" aria-selected="false" data-valor="otra cosa"><span class="lista__lacre" aria-hidden="true"></span>otra cosa</li></ul>
                 </div>
               </div>
 
-              <p class="postal__fecha" aria-live="off"></p>
+              <p class="postal__fecha" aria-live="off" data-i18n-skip></p>
 
               <p class="postal__error" id="error-envio" role="alert" hidden>No hemos podido enviar la postal. Prueba otra vez o escríbenos a hola@linariastudio.com.</p>
               <div class="postal__enviar">
@@ -717,7 +718,7 @@
           <!-- confirmación -->
           <div class="postal__hecho" hidden>
             <p class="postal__estampa"><span>Correo lento</span>Postal sellada</p>
-            <p class="postal__gracias"></p>
+            <p class="postal__gracias" data-i18n-skip></p>
             <p class="postal__aviso">Versión de prueba: esta postal todavía no se envía de verdad.</p>
             <button class="boton boton--claro" type="button" data-otra>Escribir otra postal</button>
           </div>

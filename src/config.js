@@ -10,9 +10,16 @@ export const PRECIO_MES = 14;
 // Descuento al elegir las dos maestras.
 export const DESCUENTO_DOS = 0.12;
 
-// Regalo: pago único. PENDIENTE de que el cliente confirme precios; de momento, meses × precio mensual.
-export const REGALO_MESES = [3, 6, 12];
-export const precioRegalo = (mensual, meses) => +(mensual * meses).toFixed(2);
+// Regalo: pago único por adelantado. Descuento según la duración y según sea una maestra o las dos.
+// (La suscripción normal, sin regalo, se paga mes a mes: PRECIO_MES, o las dos con DESCUENTO_DOS.)
+export const REGALO_MESES = [1, 3, 6, 12];
+export const DESCUENTO_REGALO = {
+  una: { 1: 0, 3: 0.05, 6: 0.07, 12: 0.10 },
+  dos: { 1: 0.12, 3: 0.16, 6: 0.20, 12: 0.25 },
+};
+export const descuentoRegalo = (plan, meses) => DESCUENTO_REGALO[plan === 'ambas' ? 'dos' : 'una'][meses] ?? 0;
+export const precioRegalo = (plan, meses) =>
+  +(PRECIO_MES * (plan === 'ambas' ? 2 : 1) * meses * (1 - descuentoRegalo(plan, meses))).toFixed(2);
 
 export const MAESTRAS = {
   bruja: { nombre: 'Morna (Bruja)', corto: 'Morna' },
@@ -25,7 +32,7 @@ export const precioMensual = plan =>
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
-export const euros = n => n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+export { euros } from './i18n.js';
 
 // Formulario de contacto. Vacío = modo de prueba (la postal no se envía).
 // Para que llegue al correo: crear un formulario en formspree.io y pegar aquí su dirección,

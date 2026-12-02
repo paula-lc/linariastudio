@@ -254,17 +254,6 @@ body:has(.barra-superior) { padding-top: var(--alto-barra, 0px); }
 .desplegable__menu .is-activo::before { opacity: 1; translate: 0 0; }
 .desplegable--idioma .desplegable__menu { min-width: 170px; }
 
-.idioma__aviso {
-  position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 0;
-  white-space: nowrap;
-  padding: 4px 10px;
-  background: var(--granate); color: var(--beige);
-  font-family: var(--maquina); font-size: 11px; text-transform: uppercase; letter-spacing: var(--espaciado);
-  opacity: 0; scale: .8; pointer-events: none;
-  transition: opacity .3s, scale .5s var(--muelle);
-}
-.idioma__aviso:empty { display: none; }
-.idioma__aviso.is-visible { opacity: 1; scale: 1; }
 
 /* cesta en la barra */
 .cesta__btn {
@@ -317,7 +306,6 @@ body:has(.barra-superior) { padding-top: var(--alto-barra, 0px); }
 .menu-movil__idioma { position: relative; display: flex; gap: 18px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--linea); }
 .menu-movil__idioma button { font-family: var(--maquina); font-size: 12px; text-transform: uppercase; letter-spacing: var(--espaciado); padding: 6px 0; color: var(--tinta-suave); }
 .menu-movil__idioma .is-activo { color: var(--granate); text-decoration: underline; text-underline-offset: 4px; }
-.menu-movil__idioma .idioma__aviso { left: auto; right: 0; top: 50%; translate: 0 -50%; }
 
 @media (max-width: 900px) {
   .cabecera { grid-template-columns: 1fr auto 1fr; gap: 12px; padding-block: 8px; }
