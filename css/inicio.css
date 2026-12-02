@@ -801,6 +801,14 @@
 .pocion__etq:hover .pocion { animation: flota-pocion 2.6s ease-in-out infinite; }
 .pocion__etq:hover .pocion [data-tapon] { transform: translate(0, var(--tapon-sube, -120px)) rotate(var(--tapon-giro, -12deg)); transition: transform .8s var(--muelle); }
 @keyframes flota-pocion { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 -12px; } }
+/* destellos del líquido: parpadean (crecen y brillan) con la poción llena, cada uno a su ritmo */
+.pocion [data-brillo] { transform-box: fill-box; transform-origin: center; }
+.pocion.is-llena [data-brillo] { animation: centellea var(--ritmo-brillo, 2.4s) ease-in-out var(--retardo-brillo, 0s) infinite; }
+@keyframes centellea {
+  0%, 100% { opacity: .35; scale: .55; }
+  45% { opacity: 1; scale: 1.15; }
+  60% { opacity: .9; scale: 1; }
+}
 .pocion__burbuja { fill: rgba(255, 255, 255, .75); opacity: 0; }
 .pocion.is-llena .pocion__burbuja { animation: burbuja 2.6s ease-in infinite; animation-delay: var(--retardo, 0s); }
 @keyframes burbuja { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: 0 var(--sube, -300px); } }
