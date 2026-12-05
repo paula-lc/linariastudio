@@ -392,6 +392,9 @@ body:has(.barra-superior) { padding-top: var(--alto-barra, 0px); }
 .cajon__total > span:first-child { font-family: var(--maquina); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--espaciado); color: var(--tinta); }
 .cajon__desglose { margin: 0; text-align: right; font-style: italic; font-size: 16px; color: var(--tinta-suave); }
 .cajon__desglose:empty { display: none; }
+.cajon__error { margin: 10px 0 0; text-align: center; font-style: italic; font-size: 15px; color: #8a2f2a; }
+.cajon__error:empty { display: none; }
+.cajon__pagar[aria-busy="true"] { opacity: .6; cursor: progress; }
 .cajon__envio { margin: 4px 0 18px; text-align: right; font-family: var(--maquina); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--oliva); }
 
 /* sobrecito que vuela a la cesta */

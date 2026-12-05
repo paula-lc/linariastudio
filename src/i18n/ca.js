@@ -323,4 +323,13 @@ export default {
   "Volver al inicio": "Tornar a l'inici",
   "Linaria Studio · Cartas desde el bosque": "Linaria Studio · Cartes des del bosc",
   "Dos ilustradoras te escriben una vez al mes desde la cabaña de una bruja y la botica de una dríade. Mail Club de cartas ilustradas a mano, 14 € al mes con envío incluido.": "Dues il·lustradores t'escriuen un cop al mes des de la cabana d'una bruixa i l'apotecaria d'una dríade. Mail Club de cartes il·lustrades a mà, 14 € al mes amb l'enviament inclòs.",
+  "Los pagos en línea aún no están activos. Escríbenos y te ayudamos.": "Els pagaments en línia encara no estan actius. Escriu-nos i t'ajudem.",
+  "No hemos podido iniciar el pago. Inténtalo de nuevo en un momento.": "No hem pogut iniciar el pagament. Torna-ho a provar d'aquí a un moment.",
+  "Gracias · Linaria Studio": "Gràcies · Linaria Studio",
+  "Pedido recibido": "Comanda rebuda",
+  "¡Gracias por": "Gràcies per",
+  "escribirnos": "escriure'ns",
+  "Tu pago se ha completado. Te llegará un correo con el recibo y la factura.": "El teu pagament s'ha completat. Rebràs un correu amb el rebut i la factura.",
+  "Si te has suscrito, puedes cambiar la dirección, la tarjeta o cancelar desde": "Si t'has subscrit, pots canviar l'adreça, la targeta o cancel·lar des de",
+  "tu cuenta": "el teu compte",
 };

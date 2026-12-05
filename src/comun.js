@@ -1,5 +1,5 @@
 // Lo que comparten todas las páginas: cabecera, menús, cesta lateral y carta de bienvenida.
-import { PLAZAS_LIBRES, MAESTRAS } from './config.js';
+import { PLAZAS_LIBRES, MAESTRAS, PAGOS_URL, CUENTA_URL } from './config.js';
 import { t, traduce, cambiaIdioma, idioma as idiomaActual, euros } from './i18n.js';
 
 export { t, traduce };
@@ -229,7 +229,8 @@ function montaCesta() {
         <p class="cajon__total"><span>Precio final</span><span class="cajon__puntos" aria-hidden="true"></span><span class="cajon__suma" data-i18n-skip>0 €</span></p>
         <p class="cajon__desglose" data-i18n-skip></p>
         <p class="cajon__envio">Gastos de envío e impuestos incluidos</p>
-        <a class="boton boton--ancho" href="#pagar">Pasar página</a>
+        <button class="boton boton--ancho cajon__pagar" type="button">Pasar página</button>
+        <p class="cajon__error" role="alert" data-i18n-skip></p>
       </footer>
     </div></dialog>`);
   cajon = $('#cesta');
@@ -262,9 +263,49 @@ function montaCesta() {
   // si otra pestaña cambia la cesta, esta se entera
   addEventListener('storage', e => { if (e.key === CLAVE) { try { cesta = JSON.parse(e.newValue) || []; } catch (_) { cesta = []; } pintaCesta(); } });
   addEventListener('idioma', pintaCesta);
+  $('.cajon__pagar', cajon).addEventListener('click', pagar);
 }
 
-const salta = () => nums.forEach(n => { n.classList.remove('is-salta'); void n.offsetWidth; n.classList.add('is-salta'); });
+/* ---------- Pago: el Worker crea la sesión de Stripe Checkout y aquí solo se redirige ---------- */
+async function pagar() {
+  const boton = $('.cajon__pagar', cajon);
+  const error = $('.cajon__error', cajon);
+  error.textContent = '';
+  if (!cesta.length) return;
+  if (!PAGOS_URL) { error.textContent = t('Los pagos en línea aún no están activos. Escríbenos y te ayudamos.'); return; }
+  boton.disabled = true;
+  boton.setAttribute('aria-busy', 'true');
+  try {
+    const r = await fetch(PAGOS_URL.replace(/\/$/, '') + '/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // solo ids y cantidades: el precio lo pone el servidor
+      body: JSON.stringify({ items: cesta.map(({ id, cant, cumple, reserva }) => ({ id, cant, cumple, reserva })) }),
+    });
+    const datos = await r.json().catch(() => ({}));
+    if (!r.ok || !datos.url) throw new Error(datos.error);
+    location.assign(datos.url);
+  } catch (e) {
+    error.textContent = e.message || t('No hemos podido iniciar el pago. Inténtalo de nuevo en un momento.');
+    boton.disabled = false;
+    boton.removeAttribute('aria-busy');
+  }
+}
+
+/** Vacía la cesta (tras un pago completado). */
+export function vaciaCesta() {
+  cesta = [];
+  guarda();
+  if (lista) pintaCesta();
+}
+
+/** Los enlaces «#cuenta» llevan al portal de clientas de Stripe. */
+function enlacesCuenta() {
+  if (!CUENTA_URL) return;
+  $$('a[href="#cuenta"]').forEach(a => { a.href = CUENTA_URL; a.rel = 'noopener'; });
+}
+
+const salta =() => nums.forEach(n => { n.classList.remove('is-salta'); void n.offsetWidth; n.classList.add('is-salta'); });
 function vuela(desde, fin) {
   const destino = btnCesta.find(b => b.offsetParent);
   if (reduce || !desde || !destino) return fin();
@@ -358,6 +399,7 @@ export function iniciarComun() {
   menuMovil();
   idioma();
   montaCesta();
+  enlacesCuenta();
   bienvenida();
   traduce();
   marcaIdioma();

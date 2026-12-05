@@ -323,4 +323,13 @@ export default {
   "Volver al inicio": "Hasierara itzuli",
   "Linaria Studio · Cartas desde el bosque": "Linaria Studio · Gutunak basotik",
   "Dos ilustradoras te escriben una vez al mes desde la cabaña de una bruja y la botica de una dríade. Mail Club de cartas ilustradas a mano, 14 € al mes con envío incluido.": "Bi ilustratzailek hilean behin idazten dizute sorgin baten txabolatik eta driade baten botikatik. Eskuz ilustratutako gutunen Mail Cluba, 14 € hilean, bidalketa barne.",
+  "Los pagos en línea aún no están activos. Escríbenos y te ayudamos.": "Lineako ordainketak ez daude oraindik aktibo. Idatz iezaguzu eta lagunduko dizugu.",
+  "No hemos podido iniciar el pago. Inténtalo de nuevo en un momento.": "Ezin izan dugu ordainketa hasi. Saiatu berriro une batean.",
+  "Gracias · Linaria Studio": "Eskerrik asko · Linaria Studio",
+  "Pedido recibido": "Eskaera jasota",
+  "¡Gracias por": "Eskerrik asko",
+  "escribirnos": "idazteagatik",
+  "Tu pago se ha completado. Te llegará un correo con el recibo y la factura.": "Zure ordainketa osatu da. Ordainagiria eta faktura dituen mezu bat jasoko duzu.",
+  "Si te has suscrito, puedes cambiar la dirección, la tarjeta o cancelar desde": "Harpidetu bazara, helbidea, txartela aldatu edo bertan behera utz dezakezu hemendik:",
+  "tu cuenta": "zure kontua",
 };
