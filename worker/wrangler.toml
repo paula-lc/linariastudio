@@ -1,0 +1,21 @@
+# Pasarela de pago de Linaria Studio. Ver README.md de esta carpeta.
+name = "linaria-pagos"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[vars]
+# Web pública (para volver tras pagar)
+SITIO_URL = "https://linariastudio.es"
+# Desde dónde se permite iniciar un pago (separados por comas)
+ORIGENES_PERMITIDOS = "https://linariastudio.es,https://www.linariastudio.es,http://localhost:5173"
+# Países a los que enviáis (códigos ISO, separados por comas). El envío va incluido en el precio.
+PAISES_ENVIO = "ES"
+
+# Secretos (NUNCA aquí ni en git):
+#   npx wrangler secret put STRIPE_SECRET_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET
+# En local van en .dev.vars (ignorado por git).
