@@ -295,7 +295,7 @@ iniciarNaipes();
       const flota = -Math.cos(fase) * (vuela ? 5 : 3);
       let dy = flota;
       if (p >= .9) dy += Math.sin(lim((p - .9) / .1) * Math.PI) * -10; // se posa en el buzón
-      buho.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y + dy).toFixed(1)}) rotate(${inclina.toFixed(2)}) scale(1.16)`);
+      buho.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y + dy).toFixed(1)}) rotate(${inclina.toFixed(2)}) scale(1.25)`);
       camino.classList.toggle('is-vuela', vuela);
       // la chispa recorre la señal durante el primer paso
       if (senal) {

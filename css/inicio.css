@@ -329,13 +329,13 @@
 .h-luciernagas circle { fill: #fff3a0; filter: drop-shadow(0 0 4px #ffe680); animation: luciernaga 3s ease-in-out infinite; animation-delay: var(--d); transform-box: fill-box; transform-origin: center; }
 @keyframes luciernaga { 0%, 100% { opacity: .2; translate: 0 0; } 50% { opacity: 1; translate: 5px -8px; } }
 
-.h-humo circle { fill: #fff; stroke: #d4d9bd; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: humo-sube 3.6s ease-out infinite; opacity: 0; }
-.h-humo circle:nth-child(2) { animation-delay: 1.2s; }
-.h-humo circle:nth-child(3) { animation-delay: 2.4s; }
+.h-humo path { fill: none; stroke: #2f2a1f; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 100%; animation: humo-sube 4.2s ease-out infinite; opacity: 0; }
+.h-humo path:nth-child(2) { animation-delay: 1.4s; }
+.h-humo path:nth-child(3) { animation-delay: 2.8s; }
 @keyframes humo-sube {
   0% { opacity: 0; translate: 0 0; scale: .5; }
   20% { opacity: .95; }
-  100% { opacity: 0; translate: 18px -70px; scale: 1.6; }
+  100% { opacity: 0; translate: 16px -64px; scale: 1.9; }
 }
 .h-rotulo { font-family: var(--script); font-size: 26px; fill: var(--viridian-hondo); }
 .h-ruta { fill: none; stroke: var(--magenta); stroke-width: 2.4; stroke-dasharray: 3 9; stroke-linecap: round; opacity: .55; }
@@ -391,20 +391,13 @@
 .historia__pasos li.is-activo:hover { opacity: 1; }
 .historia__pasos li:hover .paso__num { scale: 1.12; rotate: -10deg; }
 /* El camino: dibujos a línea (bruja, dríade, puente, casa) y el búho que aletea */
-.h-marco-fondo { fill: #c4b0ae; }
-.h-marco { fill: none; stroke: var(--rosa); stroke-width: 2.5; }
-.h-maestra { transform-box: fill-box; transform-origin: 50% 60%; transition: scale 1s var(--muelle), filter 1s; }
-.h-maestra--bruja { filter: drop-shadow(0 6px 10px rgba(47, 42, 31, .12)); }
-.camino[data-paso="1"] .h-maestra { scale: 1.04; }
-.camino[data-paso="1"] .h-maestra--driade { transition-delay: .15s; }
 .h-brillo-buzon { opacity: 0; transition: opacity .8s; }
 .camino[data-paso="0"] .h-brillo-buzon { opacity: .8; }
 .camino[data-paso="3"] .h-brillo-buzon { opacity: 1; animation: aura 1.6s ease-in-out infinite alternate; }
-.buho__fotograma { transition: opacity .11s ease-in-out; }
-.buho__fotograma--arriba { opacity: 0; transition-delay: .06s; }
-.buho.alas-arriba .buho__fotograma--arriba { opacity: 1; transition-delay: 0s; }
-.buho.alas-arriba .buho__fotograma--abajo { opacity: 0; transition-delay: .09s; }
-.buho { filter: drop-shadow(0 8px 6px rgba(47, 42, 31, .1)); }
+.buho__fotograma { transition: opacity .07s linear; }
+.buho__fotograma--arriba { opacity: 0; }
+.buho.alas-arriba .buho__fotograma--arriba { opacity: 1; }
+.buho.alas-arriba .buho__fotograma--abajo { opacity: 0; }
 /* ramitas que brotan del sobre */
 .capa--ramas { z-index: 3; pointer-events: none; }
 .brote { position: absolute; width: 116px; height: 130px; bottom: 60px; overflow: visible; transform-origin: 15% 100%; scale: 0; transition: scale .5s var(--sale); }
@@ -603,7 +596,13 @@
   box-shadow: inset 0 0 0 6px var(--fondo), inset 0 0 0 7px color-mix(in srgb, var(--orla) 50%, transparent);
   background: radial-gradient(70% 60% at 50% 35%, color-mix(in srgb, var(--orla) 30%, transparent), transparent 75%);
 }
-.ident__retrato { width: 86%; height: auto; }
+.ident__arco { position: relative; }
+.ident__retrato {
+  position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px);
+  object-fit: cover; object-position: 50% 18%;
+  border-radius: 999px 999px 2px 2px;
+}
+.ident--bruja .ident__retrato { object-fit: contain; object-position: 50% 100%; }
 .ident--bruja .r-cuerpo { fill: var(--granate-hondo); } .ident--bruja .r-pelo { fill: #2e0b1c; } .ident--bruja .r-cara { fill: var(--rosa); }
 .ident--driade .r-cuerpo { fill: var(--oliva-hondo); } .ident--driade .r-pelo { fill: var(--oliva-noche); } .ident--driade .r-cara { fill: #a2aa5e; }
 .ident .r-hojas { fill: var(--lima); }
