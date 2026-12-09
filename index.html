@@ -450,30 +450,35 @@
                 <path style="--d:.4s" d="M700 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
                 <path style="--d:1.2s" d="M960 90l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
               </g>
+              <!-- el reino mágico: la cabaña y la botica -->
+              <g class="h-reino">
+                <image class="h-dibujo" href="assets/img/camino/reino.webp" x="12" y="150" width="200" height="295"/>
+                <text class="h-rotulo" x="112" y="482" text-anchor="middle">la cabaña y la botica</text>
+              </g>
               <!-- el bosque encantado: el puente sobre el río -->
               <g class="h-bosque">
-                <image class="h-dibujo" href="assets/img/camino/puente.webp" x="30" y="78" width="520" height="392"/>
+                <image class="h-dibujo" href="assets/img/camino/puente.webp" x="222" y="130" width="420" height="317"/>
                 <g class="h-luciernagas">
                   <circle style="--d:0s" cx="330" cy="250" r="3"/><circle style="--d:.6s" cx="420" cy="190" r="2.5"/>
                   <circle style="--d:1.1s" cx="520" cy="300" r="3"/><circle style="--d:.3s" cx="610" cy="230" r="2.5"/>
                   <circle style="--d:1.5s" cx="660" cy="330" r="3"/><circle style="--d:.9s" cx="390" cy="330" r="2.5"/>
                 </g>
-                <text class="h-rotulo" x="290" y="482" text-anchor="middle">el bosque encantado</text>
+                <text class="h-rotulo" x="432" y="482" text-anchor="middle">el bosque encantado</text>
               </g>
               <!-- tu casa, con el buzón -->
               <g class="h-casa">
-                <image class="h-dibujo" href="assets/img/camino/casa.webp" x="640" y="150" width="340" height="293"/>
-                <g class="h-humo" transform="translate(736 160)"><path vector-effect="non-scaling-stroke" d="M-7 0c-4 0-5-5-1-6 0-4 5-5 7-2 2-3 7-2 7 2 4 1 3 6-1 6z"/><path vector-effect="non-scaling-stroke" d="M-7 0c-4 0-5-5-1-6 0-4 5-5 7-2 2-3 7-2 7 2 4 1 3 6-1 6z"/><path vector-effect="non-scaling-stroke" d="M-7 0c-4 0-5-5-1-6 0-4 5-5 7-2 2-3 7-2 7 2 4 1 3 6-1 6z"/></g>
-                <circle class="h-brillo-buzon" cx="722" cy="350" r="22" fill="url(#luz)"/>
-                <text class="h-rotulo" x="810" y="482" text-anchor="middle">tu casa</text>
+                <image class="h-dibujo" href="assets/img/camino/casa.webp" x="660" y="160" width="330" height="284"/>
+                <g class="h-humo" transform="translate(753 180)"><path vector-effect="non-scaling-stroke" d="M-7 0c-4 0-5-5-1-6 0-4 5-5 7-2 2-3 7-2 7 2 4 1 3 6-1 6z"/><path vector-effect="non-scaling-stroke" d="M-7 0c-4 0-5-5-1-6 0-4 5-5 7-2 2-3 7-2 7 2 4 1 3 6-1 6z"/><path vector-effect="non-scaling-stroke" d="M-7 0c-4 0-5-5-1-6 0-4 5-5 7-2 2-3 7-2 7 2 4 1 3 6-1 6z"/></g>
+                <circle class="h-brillo-buzon" cx="740" cy="356" r="22" fill="url(#luz)"/>
+                <text class="h-rotulo" x="825" y="482" text-anchor="middle">tu casa</text>
               </g>
-              <!-- paso 1: la señal que sale de tu casa hacia el bosque -->
-              <path id="senal" class="h-senal" d="M712 330 C 680 120, 520 20, 380 60 S 180 90, 105 128"/>
-              <g id="chispa" class="h-chispa" transform="translate(712 330)"><circle r="16" fill="url(#luz)"/><circle class="h-chispa__nucleo" r="4"/><path class="h-chispa__rayos" d="M0-10v-5M0 10v5M-10 0h-5M10 0h5"/></g>
+              <!-- paso 1: la señal que sale de tu casa hacia el reino mágico -->
+              <path id="senal" class="h-senal" d="M730 334 C 700 130, 540 40, 400 70 S 220 120, 165 205"/>
+              <g id="chispa" class="h-chispa" transform="translate(730 334)"><circle r="16" fill="url(#luz)"/><circle class="h-chispa__nucleo" r="4"/><path class="h-chispa__rayos" d="M0-10v-5M0 10v5M-10 0h-5M10 0h5"/></g>
               <!-- la ruta del búho -->
-              <path id="ruta" class="h-ruta" d="M95 125 C 190 10, 330 20, 430 50 S 590 20, 636 130 S 674 250, 684 322"/>
+              <path id="ruta" class="h-ruta" d="M168 208 C 240 70, 350 60, 440 90 S 610 50, 664 150 S 712 260, 722 330"/>
               <!-- el búho, con el sobre: dos dibujos que se alternan al aletear -->
-              <g id="buho" class="buho" transform="translate(95 125)">
+              <g id="buho" class="buho" transform="translate(168 208)">
                 <g class="buho__in">
                   <image class="buho__fotograma buho__fotograma--abajo" href="assets/img/camino/buho-alas-abajo.webp" x="-68" y="-55" width="96" height="113"/>
                   <image class="buho__fotograma buho__fotograma--arriba" href="assets/img/camino/buho-alas-arriba.webp" x="-68" y="-55" width="96" height="113"/>
