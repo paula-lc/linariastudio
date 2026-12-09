@@ -602,7 +602,7 @@
   object-fit: cover; object-position: 50% 18%;
   border-radius: 999px 999px 2px 2px;
 }
-.ident--bruja .ident__retrato { object-fit: contain; object-position: 50% 100%; }
+.ident--bruja .ident__retrato { inset: auto; left: 0; bottom: -7%; width: 100%; height: auto; object-fit: initial; border-radius: 0; }
 .ident--bruja .r-cuerpo { fill: var(--granate-hondo); } .ident--bruja .r-pelo { fill: #2e0b1c; } .ident--bruja .r-cara { fill: var(--rosa); }
 .ident--driade .r-cuerpo { fill: var(--oliva-hondo); } .ident--driade .r-pelo { fill: var(--oliva-noche); } .ident--driade .r-cara { fill: #a2aa5e; }
 .ident .r-hojas { fill: var(--lima); }
