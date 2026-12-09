@@ -926,7 +926,7 @@
 .camino__fijo { padding-block: 88px 80px; }
 .camino .cabeza { margin-bottom: 0; }
 /* el mapa con tinta de la nueva paleta y trazo a mano en lo que no se mueve */
-.h-rotulo { font-family: var(--libro); font-style: italic; font-size: 24px; fill: var(--oliva-hondo); }
+.h-rotulo { font-family: var(--libro); font-style: italic; font-size: 34px; fill: var(--oliva-hondo); }
 .paso__num {
   display: inline-grid; place-items: center;
   width: 38px; height: 38px; border-radius: 50%;
@@ -939,7 +939,7 @@
 .historia__pasos li.is-activo .paso__num { background: var(--granate); border-color: var(--granate); color: var(--beige); }
 .historia__pasos h3 { margin: 6px 0 4px; font-family: var(--maquina); font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--granate); }
 .historia__pasos p { font-size: 17px; line-height: 1.45; color: var(--tinta-suave); }
-@media (max-width: 760px) { .h-rotulo { font-size: 32px; } }
+@media (max-width: 760px) { .h-rotulo { font-size: 40px; } }
 
 /* ---------- 5 · Preguntas ---------- */
 .acordeon--faq summary { font-size: 22px; }
