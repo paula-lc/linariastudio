@@ -320,40 +320,15 @@
 .historia { width: min(1000px, 100%); margin: 0 auto; }
 .historia__mapa { display: block; width: 100%; height: auto; max-height: 58vh; overflow: visible; }
 
-.h-suelo { fill: #eef2d8; }
-.h-rio { fill: none; stroke: #bcdcec; stroke-width: 10; stroke-linecap: round; }
 .h-estrellas path { fill: #f0ce99; animation: titila 2.6s ease-in-out infinite; animation-delay: var(--d); transform-box: fill-box; transform-origin: center; }
 @keyframes titila { 0%, 100% { opacity: .35; scale: .8; } 50% { opacity: 1; scale: 1.15; } }
 
-.h-castillo rect, .h-castillo > path:not(.h-tejado):not(.h-bandera):not(.h-ventana):not(.h-puerta):not(.h-mastil) { fill: #fffdf6; stroke: var(--viridian-hondo); stroke-width: 2; stroke-linejoin: round; }
-.h-castillo > path:nth-of-type(1) { fill: none !important; }
-.h-tejado { fill: var(--ciclamen); stroke: var(--magenta); stroke-width: 2; stroke-linejoin: round; }
-.h-mastil { stroke: var(--viridian-hondo); stroke-width: 2; }
-.h-bandera { fill: var(--magenta); animation: ondea-bandera 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
-@keyframes ondea-bandera { 50% { scale: .8 1; } }
-.h-ventana { fill: #fdf0aa; stroke: var(--viridian-hondo); stroke-width: 1.5; }
-.camino[data-paso="1"] .h-castillo .h-ventana { animation: vela 1.2s ease-in-out infinite alternate; }
-@keyframes vela { to { fill: #f9d36b; } }
-.h-puerta { fill: var(--kraft); stroke: var(--kraft-hondo); stroke-width: 1.5; }
 .h-aura { opacity: .7; }
 
-.h-tronco { stroke: #a88b62; stroke-width: 6; stroke-linecap: round; }
-.h-copa { fill: #a6c9a6; stroke: var(--viridian-hondo); stroke-width: 2; }
-.h-copa--b { fill: #8fb89a; }
-.h-copa--c { fill: #b5d3a8; }
-.h-seta path:nth-child(odd) { stroke: #e9dcc0; stroke-width: 4; stroke-linecap: round; }
-.h-seta path:nth-child(even) { fill: var(--ciclamen); stroke: var(--magenta); stroke-width: 1.5; }
+
 .h-luciernagas circle { fill: #fff3a0; filter: drop-shadow(0 0 4px #ffe680); animation: luciernaga 3s ease-in-out infinite; animation-delay: var(--d); transform-box: fill-box; transform-origin: center; }
 @keyframes luciernaga { 0%, 100% { opacity: .2; translate: 0 0; } 50% { opacity: 1; translate: 5px -8px; } }
 
-.h-muro { fill: #fff8ee; stroke: var(--viridian-hondo); stroke-width: 2; }
-.h-chimenea { fill: var(--kraft); stroke: var(--kraft-hondo); stroke-width: 1.5; }
-.h-corazon { fill: #fdf0aa; stroke: var(--magenta); stroke-width: 2; transition: fill .6s; }
-.camino[data-paso="3"] .h-corazon { fill: #f9b7cf; animation: late 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.h-puerta--casa { fill: var(--viridian); stroke: var(--viridian-hondo); }
-.h-flores circle { fill: var(--hada); stroke: var(--ciclamen); stroke-width: 1.5; }
-.h-buzon path:first-child { stroke: var(--viridian-hondo); stroke-width: 3; }
-.h-buzon rect { fill: var(--viridian); stroke: var(--viridian-hondo); stroke-width: 1.5; }
 .h-humo circle { fill: #fff; stroke: #d4d9bd; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: humo-sube 3.6s ease-out infinite; opacity: 0; }
 .h-humo circle:nth-child(2) { animation-delay: 1.2s; }
 .h-humo circle:nth-child(3) { animation-delay: 2.4s; }
@@ -365,26 +340,6 @@
 .h-rotulo { font-family: var(--script); font-size: 26px; fill: var(--viridian-hondo); }
 .h-ruta { fill: none; stroke: var(--magenta); stroke-width: 2.4; stroke-dasharray: 3 9; stroke-linecap: round; opacity: .55; }
 
-/* el búho */
-.buho__in { transform-box: fill-box; }
-.buho__cuerpo { fill: #a77b56; stroke: #6f4f33; stroke-width: 1.4; }
-.buho__tripa { fill: #f3e2c4; }
-.buho__ojo { fill: #fff; stroke: #6f4f33; stroke-width: 1.2; }
-.buho__pupila { fill: #3b3b33; }
-.buho__pico { fill: #e9a23b; }
-.buho__pata { stroke: #e9a23b; stroke-width: 2; stroke-linecap: round; }
-.buho__sobre rect { fill: var(--kraft); stroke: var(--kraft-hondo); stroke-width: 1.2; }
-.buho__sobre path { fill: none; stroke: var(--kraft-hondo); stroke-width: 1; }
-.buho__sobre circle { fill: var(--magenta); }
-.buho__ala { fill: #8d6444; stroke: #6f4f33; stroke-width: 1.2; transform-box: fill-box; }
-.buho__ala--i { transform-origin: 100% 30%; }
-.buho__ala--d { transform-origin: 0% 30%; }
-.camino.is-vuela .buho__ala--i { animation: aleteo-i .38s ease-in-out infinite alternate; }
-.camino.is-vuela .buho__ala--d { animation: aleteo-d .38s ease-in-out infinite alternate; }
-@keyframes aleteo-i { from { rotate: 18deg; } to { rotate: -38deg; } }
-@keyframes aleteo-d { from { rotate: -18deg; } to { rotate: 38deg; } }
-.camino:not(.is-vuela) .buho__in { animation: posado 2.4s ease-in-out infinite; }
-@keyframes posado { 50% { translate: 0 -2px; } }
 
 /* los pasos de la historia */
 .historia__pasos {
@@ -423,7 +378,6 @@
 .h-chispa__rayos { stroke: #f0c46a; stroke-width: 1.6; stroke-linecap: round; animation: destella 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes destella { 50% { scale: 1.35; opacity: .5; } }
 .camino:not([data-paso="0"]) .h-senal, .camino:not([data-paso="0"]) .h-chispa { opacity: 0; }
-.camino[data-paso="0"] .h-corazon { fill: #fff3a0; filter: drop-shadow(0 0 6px #ffe680); }
 .camino[data-paso="1"] .h-aura { opacity: 1; animation: aura 1.6s ease-in-out infinite alternate; }
 @keyframes aura { to { opacity: .55; } }
 /* El camino: sin pista larga ni pantalla fija; la historia avanza mientras el mapa cruza la pantalla */
@@ -436,19 +390,21 @@
 .historia__pasos li:hover { opacity: .8; }
 .historia__pasos li.is-activo:hover { opacity: 1; }
 .historia__pasos li:hover .paso__num { scale: 1.12; rotate: -10deg; }
-/* árboles del bosque encantado */
-.ar-tronco { fill: #b08d63; stroke: #7d5f3d; stroke-width: 1.4; stroke-linejoin: round; }
-.ar-rama { fill: none; stroke: #7d5f3d; stroke-width: 2; stroke-linecap: round; }
-.ar-sombra { fill: #6f9a7d; opacity: .35; }
-.ar-copa { stroke: var(--viridian-hondo); stroke-width: 1.6; }
-.ar-copa--a { fill: #a9cba7; }
-.ar-copa--b { fill: #8fb89a; }
-.ar-luz { fill: none; stroke: #e6f2d8; stroke-width: 3; stroke-linecap: round; opacity: .8; }
-.ar-hojas circle { fill: var(--hada); stroke: var(--ciclamen); stroke-width: .8; }
-.ar-pino { fill: #9cc4a3; stroke: var(--viridian-hondo); stroke-width: 1.6; stroke-linejoin: round; }
-.ar-estrella { fill: #fdf0aa; stroke: #e0c05a; stroke-width: 1; }
-.arbol { animation: mece-arbol 5s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }
-@keyframes mece-arbol { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
+/* El camino: dibujos a línea (bruja, dríade, puente, casa) y el búho que aletea */
+.h-marco-fondo { fill: #c4b0ae; }
+.h-marco { fill: none; stroke: var(--rosa); stroke-width: 2.5; }
+.h-maestra { transform-box: fill-box; transform-origin: 50% 60%; transition: scale 1s var(--muelle), filter 1s; }
+.h-maestra--bruja { filter: drop-shadow(0 6px 10px rgba(47, 42, 31, .12)); }
+.camino[data-paso="1"] .h-maestra { scale: 1.04; }
+.camino[data-paso="1"] .h-maestra--driade { transition-delay: .15s; }
+.h-brillo-buzon { opacity: 0; transition: opacity .8s; }
+.camino[data-paso="0"] .h-brillo-buzon { opacity: .8; }
+.camino[data-paso="3"] .h-brillo-buzon { opacity: 1; animation: aura 1.6s ease-in-out infinite alternate; }
+.buho__fotograma { transition: opacity .11s ease-in-out; }
+.buho__fotograma--arriba { opacity: 0; transition-delay: .06s; }
+.buho.alas-arriba .buho__fotograma--arriba { opacity: 1; transition-delay: 0s; }
+.buho.alas-arriba .buho__fotograma--abajo { opacity: 0; transition-delay: .09s; }
+.buho { filter: drop-shadow(0 8px 6px rgba(47, 42, 31, .1)); }
 /* ramitas que brotan del sobre */
 .capa--ramas { z-index: 3; pointer-events: none; }
 .brote { position: absolute; width: 116px; height: 130px; bottom: 60px; overflow: visible; transform-origin: 15% 100%; scale: 0; transition: scale .5s var(--sale); }
@@ -971,13 +927,6 @@
 .camino__fijo { padding-block: 88px 80px; }
 .camino .cabeza { margin-bottom: 0; }
 /* el mapa con tinta de la nueva paleta y trazo a mano en lo que no se mueve */
-.h-suelo { fill: #e4dcc3; }
-.h-rio { stroke: #cfd8c8; }
-.h-castillo, .h-casa > :not(.h-humo) { filter: url(#mano); }
-.ar-copa--a { fill: #bcc07c; }
-.ar-copa--b { fill: #a2aa5e; }
-.ar-pino { fill: #aab36c; }
-.ar-sombra { fill: var(--oliva); }
 .h-rotulo { font-family: var(--libro); font-style: italic; font-size: 24px; fill: var(--oliva-hondo); }
 .paso__num {
   display: inline-grid; place-items: center;

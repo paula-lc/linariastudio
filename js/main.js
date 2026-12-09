@@ -262,28 +262,44 @@ iniciarNaipes();
   if (reduce) $$('.revela').forEach(el => el.classList.add('is-visto'));
 
   /* ---------- El camino de una carta: el búho cruza el mapa con el scroll ---------- */
-  const camino = $('#camino'), pista = $('.camino__pista'), ruta = $('#ruta'), buho = $('#buho');
+  const camino = $('#camino'), ruta = $('#ruta'), buho = $('#buho');
   if (camino && ruta && buho) {
     const largo = ruta.getTotalLength();
     const senal = $('#senal'), chispa = $('#chispa');
     const largoSenal = senal ? senal.getTotalLength() : 0;
     const pasos = $$('.historia__pasos li');
-    let pedido = false, pasoActual = -1, pActual = 0, manual = false, anim = null;
-    const pinta = p => {
-      pActual = p;
-      // 0–0.14 te apuntas · 0.14–0.3 se prepara en el castillo · 0.3–0.9 vuela · 0.9–1 llega
-      const t = Math.max(0, Math.min(1, (p - .3) / .6));
-      const pt = ruta.getPointAtLength(t * largo);
-      const pt2 = ruta.getPointAtLength(Math.min(largo, t * largo + 3));
-      const ang = t > 0 && t < 1 ? Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI * .35 : 0;
-      let dy = 0;
-      if (p >= .14 && p < .3) dy = -Math.abs(Math.sin((p - .14) / .16 * Math.PI * 2)) * 10; // salta de impaciencia en la torre
-      if (p >= .9) dy = Math.sin(Math.min(1, (p - .9) / .1) * Math.PI) * -12;              // aterriza junto al buzón
-      buho.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y + dy).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1.25)`);
-      camino.classList.toggle('is-vuela', t > 0 && t < 1);
-      // la chispa: recorre la señal durante el primer paso
+    const mapa = $('.historia__mapa');
+    // p: hacia dónde va la historia (scroll o clic) · pv: lo que se ve, que la sigue con inercia
+    let pObjetivo = 0, pv = 0, pasoActual = -1, manual = false, anim = null;
+    let fase = 0, inclina = 0, alasArriba = null, visible = false, bucle = null, tPrev = 0;
+    const lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+    // la historia en un instante p (0–1), con el reloj para el aleteo
+    // 0–0.14 te apuntas · 0.14–0.3 se prepara · 0.3–0.9 vuela · 0.9–1 llega
+    const pinta = (p, dt) => {
+      const t = lim((p - .3) / .6);
+      // el vuelo arranca y frena con suavidad: sin tirones al despegar ni al llegar
+      const tv = t * t * (3 - 2 * t);
+      const pt = ruta.getPointAtLength(tv * largo);
+      const pt2 = ruta.getPointAtLength(Math.min(largo, tv * largo + 4));
+      const vuela = t > 0 && t < 1;
+      // inclinación: sigue la ruta con calma (los dibujos ya vuelan en diagonal, así que solo un poco)
+      const objetivoAng = vuela ? lim(Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI * .22, -16, 14) : 0;
+      inclina += (objetivoAng - inclina) * (1 - Math.exp(-dt / 220));
+      // aleteo: lento mientras espera, más vivo en pleno vuelo
+      const periodo = vuela ? 760 : 1500;
+      fase = (fase + dt / periodo * Math.PI * 2) % (Math.PI * 2);
+      const arriba = Math.sin(fase) > 0;
+      if (arriba !== alasArriba) { alasArriba = arriba; buho.classList.toggle('alas-arriba', arriba); }
+      // flota: sube al bajar las alas y cae un poco al subirlas
+      const flota = -Math.cos(fase) * (vuela ? 5 : 3);
+      let dy = flota;
+      if (p >= .9) dy += Math.sin(lim((p - .9) / .1) * Math.PI) * -10; // se posa en el buzón
+      buho.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y + dy).toFixed(1)}) rotate(${inclina.toFixed(2)}) scale(1.16)`);
+      camino.classList.toggle('is-vuela', vuela);
+      // la chispa recorre la señal durante el primer paso
       if (senal) {
-        const sp = Math.max(0, Math.min(1, p / .13));
+        const sp = lim(p / .13);
         senal.style.strokeDasharray = largoSenal;
         senal.style.strokeDashoffset = largoSenal * (1 - sp);
         const q = senal.getPointAtLength(sp * largoSenal);
@@ -296,31 +312,41 @@ iniciarNaipes();
         pasos.forEach((li, i) => { li.classList.toggle('is-activo', i === paso); li.setAttribute('aria-pressed', i === paso); });
       }
     };
+
     // con el scroll: de cuando el mapa entra por abajo a cuando su centro sube al 30 %
-    const avanza = () => {
-      pedido = false;
+    const leeScroll = () => {
       if (manual) return;
-      const r = $('.historia__mapa').getBoundingClientRect();
-      const centro = r.top + r.height / 2;
-      pinta(reduce ? 1 : Math.max(0, Math.min(1, (innerHeight * .85 - centro) / (innerHeight * .55))));
+      const r = mapa.getBoundingClientRect();
+      pObjetivo = reduce ? 1 : lim((innerHeight * .85 - (r.top + r.height / 2)) / (innerHeight * .55));
     };
-    // con un clic en un paso: la historia viaja hasta ese momento
+
+    // un único bucle mientras la sección se ve: inercia suave + aleteo continuo
+    const fotograma = now => {
+      const dt = Math.min(64, now - (tPrev || now)); tPrev = now;
+      pv += (pObjetivo - pv) * (manual ? 1 : 1 - Math.exp(-dt / 260));
+      if (Math.abs(pObjetivo - pv) < .0005) pv = pObjetivo;
+      pinta(pv, dt);
+      bucle = visible ? requestAnimationFrame(fotograma) : null;
+    };
+    const arranca = () => { if (!bucle) { tPrev = 0; bucle = requestAnimationFrame(fotograma); } };
+
     // con un clic en un paso: se reproduce entero el tramo de ese paso
     const TRAMOS = [[0, .139], [.14, .299], [.3, .899], [.9, 1]];
     const viaja = i => {
       manual = true;
       if (anim) cancelAnimationFrame(anim);
       const [desde, hasta] = TRAMOS[i];
-      if (reduce) return pinta(hasta);
-      const dur = 1500 + (hasta - desde) * 4000, t0 = performance.now();
-      const suave = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-      pinta(desde);
-      const paso = now => {
+      if (reduce) { pObjetivo = hasta; return pinta(hasta, 0); }
+      const dur = 1800 + (hasta - desde) * 5200, t0 = performance.now();
+      const suave = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      pObjetivo = pv = desde;
+      const avanza = now => {
         const k = Math.min(1, (now - t0) / dur);
-        pinta(desde + (hasta - desde) * suave(k));
-        if (k < 1) anim = requestAnimationFrame(paso);
+        pObjetivo = desde + (hasta - desde) * suave(k);
+        if (k < 1) anim = requestAnimationFrame(avanza);
       };
-      anim = requestAnimationFrame(paso);
+      anim = requestAnimationFrame(avanza);
+      arranca();
     };
     pasos.forEach((li, i) => {
       li.tabIndex = 0;
@@ -328,11 +354,14 @@ iniciarNaipes();
       li.addEventListener('click', () => viaja(i));
       li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); viaja(i); } });
     });
-    // al volver a hacer scroll, la historia vuelve a seguirlo
-    ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => { if (manual) { manual = false; if (anim) cancelAnimationFrame(anim); } }, { passive: true }));
-    addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(avanza); } }, { passive: true });
-    addEventListener('resize', avanza);
-    avanza();
+    // al volver a hacer scroll, la historia vuelve a seguirlo (con la misma inercia, sin saltos)
+    ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => { if (manual) { manual = false; if (anim) cancelAnimationFrame(anim); leeScroll(); } }, { passive: true }));
+    addEventListener('scroll', leeScroll, { passive: true });
+    addEventListener('resize', leeScroll);
+    leeScroll(); pv = pObjetivo;
+
+    if (reduce) pinta(pv, 0);
+    else new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { leeScroll(); arranca(); } }).observe(camino);
   }
 
   /* ---------- Preguntas: abrir y cerrar con muelle ---------- */
