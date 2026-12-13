@@ -1176,30 +1176,63 @@
 }
 
 @media (max-width: 860px) {
-  /* en móvil: una fila que se desliza, con las cartas un poco giradas */
+  /* en móvil: un mazo que se desliza de lado. La carta del centro se endereza y se ve entera;
+     las vecinas asoman giradas y algo más pequeñas, para que se note que hay más. */
   .servicios {
+    --ancho: min(68vw, 290px);
+    position: relative;
     display: flex; gap: 0; max-width: none;
-    margin-inline: -22px;
-    padding: 26px 12vw 34px;
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * max(22px, env(safe-area-inset-left, 0px)));
+    padding: 22px calc(50vw - var(--ancho) / 2) 18px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .servicios::-webkit-scrollbar { display: none; }
-  .servicios .servicio { flex: 0 0 76vw; max-width: 340px; margin-inline: -10px; scroll-snap-align: center; }
-  .servicios .servicio:nth-child(1) { rotate: -3deg; }
-  .servicios .servicio:nth-child(3) { rotate: 3deg; }
-  .servicios .servicio:nth-child(2) { z-index: 1; }
+  .servicios .servicio {
+    flex: 0 0 var(--ancho); margin-inline: -6px;
+    scroll-snap-align: center; scroll-snap-stop: always;
+    padding: 14px 16px 22px;
+    rotate: var(--giro, 0deg); scale: .88; opacity: .72;
+    transition: rotate .6s var(--muelle), scale .6s var(--muelle), opacity .4s, translate 1.1s var(--muelle);
+  }
+  .servicios .servicio:nth-child(1) { --giro: -5deg; }
+  .servicios .servicio:nth-child(3) { --giro: 5deg; }
+  .servicios .servicio.es-centro { --giro: 0deg; scale: 1; opacity: 1; z-index: 2; }
+  .servicios .servicio__num { margin: 4px 0 6px; font-size: 14px; }
+  .servicio__marco { width: 70%; padding: 11px; }
+  .servicios .servicio__img { aspect-ratio: 4 / 4.3; }
+  .servicio__esquina { width: 32px; height: 32px; }
+  .servicios .servicio__placa { margin-top: 24px; height: 30px; font-size: 42px; line-height: 30px; }
+  .servicios .servicio__placa::before { left: 10px; } .servicios .servicio__placa::after { right: 10px; }
+  .servicios .servicio p { margin: 18px 0 16px; padding-inline: 2px; font-size: 16px; line-height: 1.42; }
+  .servicios .servicio__ir { padding: 11px 16px; font-size: 11px; }
+  /* puntos bajo el mazo: cuál se ve y cuántas quedan */
+  .servicios__puntos { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+  .servicios__puntos button {
+    width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: 12px; line-height: 1; color: var(--rosa); opacity: .5;
+    transition: opacity .3s, scale .4s var(--muelle), color .3s;
+  }
+  .servicios__puntos button[aria-current="true"] { opacity: 1; scale: 1.45; color: var(--lima); }
 }
+@media (min-width: 861px) { .servicios__puntos { display: none; } }
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .servicios .servicio { transition: none; } }
 
 /* ---------- Espaciados ----------
    Cada ola se monta sobre el final de la sección anterior. Ese final crece lo que mide la ola,
    para que el contenido (botones, cartas, pasos) no quede pegado ni tapado por ella. */
 .apertura { padding-bottom: calc(88px + var(--ola-alto) * .8); }
-#recetario, #preguntas, #contacto { padding-bottom: calc(104px + var(--ola-alto) * .8); }
-#recetario { padding-top: calc(96px + var(--ola-alto) * .6); } /* aquí cae la ola de «Remitentes» */
+#recetario, #preguntas, #contacto { padding-bottom: calc(88px + var(--ola-alto) * .8); }
+/* tras una ola el aire ya lo pone la propia ola: el título entra antes y el scroll no se hace largo */
+#remitentes, #preguntas, #mas-alla, #contacto { padding-top: 80px; }
+#recetario { padding-top: calc(72px + var(--ola-alto) * .6); } /* aquí cae la ola de «Remitentes» */
 #mas-alla { padding-bottom: calc(150px + var(--ola-alto) * .8); } /* las cartas giradas bajan más */
 .camino__fijo { padding-bottom: calc(80px + var(--ola-alto) * .8); }
+@media (max-width: 860px) {
+  #mas-alla { padding-bottom: calc(64px + var(--ola-alto) * .8); } /* en móvil el mazo no se abre en abanico */
+}
 @media (max-width: 600px) {
-  #recetario, #preguntas, #contacto { padding-bottom: calc(76px + var(--ola-alto) * .8); }
-  #recetario { padding-top: calc(68px + var(--ola-alto) * .6); }
-  #mas-alla { padding-bottom: calc(76px + var(--ola-alto) * .8); }
+  #recetario, #preguntas, #contacto { padding-bottom: calc(64px + var(--ola-alto) * .8); }
+  #remitentes, #preguntas, #mas-alla, #contacto { padding-top: 56px; }
+  #recetario { padding-top: calc(44px + var(--ola-alto) * .6); }
 }

@@ -117,8 +117,11 @@
   padding: 4px 2px 2px; text-align: left;
   font-family: "Caveat", cursive; font-size: 24px; color: #4E3221;
 }
+.lista__boton { transition: color .25s; }
+.lista__boton:hover { color: var(--magenta); }
+.lista__boton:hover .lista__flecha { translate: 0 2px; }
 .lista__boton:focus-visible { outline: 2px dashed var(--magenta); outline-offset: 2px; }
-.lista__flecha { width: 18px; flex: none; fill: none; stroke: var(--magenta); stroke-width: 2.2; stroke-linecap: round; transition: rotate .5s var(--muelle); }
+.lista__flecha { width: 18px; flex: none; fill: none; stroke: var(--magenta); stroke-width: 2.2; stroke-linecap: round; transition: rotate .5s var(--muelle), translate .4s var(--muelle); }
 .lista.is-abierta .lista__flecha { rotate: 180deg; }
 .lista__opciones {
   position: absolute; z-index: 30; left: -10px; right: -10px; top: calc(100% + 8px);

@@ -251,15 +251,49 @@ iniciarNaipes();
     el.style.setProperty('--i', i);
     grupos.set(padre, i + 1);
   });
+  // al bajar, entra desde abajo; al subir, desde arriba. Al salir del todo de la pantalla se vuelve
+  // a esconder, para que la vuelta también tenga su pequeño movimiento.
   const io = new IntersectionObserver(entradas => entradas.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.remove('espera'); en.target.classList.add('is-visto'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
-  // solo se esconde lo que todavía está por debajo de la pantalla
+    const el = en.target;
+    if (en.isIntersecting && en.intersectionRatio >= .1) {
+      el.classList.remove('espera', 'espera--arriba'); el.classList.add('is-visto');
+    } else if (!en.isIntersecting) {
+      el.classList.remove('is-visto');
+      el.classList.add(en.boundingClientRect.top < 0 ? 'espera--arriba' : 'espera');
+    }
+  }), { threshold: [0, .1] });
   if (!reduce) $$('.revela').forEach(el => {
-    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('espera'); io.observe(el); }
+    if (el.getBoundingClientRect().top > innerHeight) el.classList.add('espera');
     else el.classList.add('is-visto');
+    io.observe(el);
   });
   if (reduce) $$('.revela').forEach(el => el.classList.add('is-visto'));
+
+  /* ---------- «Más allá del sobre» en móvil: mazo deslizable ---------- */
+  const mazo = $('.servicios');
+  if (mazo) {
+    const cartas = $$('.servicio', mazo);
+    const puntos = document.createElement('div');
+    puntos.className = 'servicios__puntos';
+    puntos.setAttribute('aria-hidden', 'true'); // las cartas ya se alcanzan con el teclado
+    puntos.innerHTML = cartas.map(() => '<button type="button" tabindex="-1">✦</button>').join('');
+    mazo.after(puntos);
+    const botones = $$('button', puntos);
+    const centra = c => mazo.scrollTo({ left: c.offsetLeft - (mazo.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    botones.forEach((b, i) => b.addEventListener('click', () => centra(cartas[i])));
+    let marco = 0;
+    const marca = () => {
+      marco = 0;
+      const medio = mazo.scrollLeft + mazo.clientWidth / 2;
+      let mejor = 0, dist = Infinity;
+      cartas.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - medio); if (d < dist) { dist = d; mejor = i; } });
+      cartas.forEach((c, i) => c.classList.toggle('es-centro', i === mejor));
+      botones.forEach((b, i) => b.setAttribute('aria-current', i === mejor ? 'true' : 'false'));
+    };
+    mazo.addEventListener('scroll', () => { if (!marco) marco = requestAnimationFrame(marca); }, { passive: true });
+    addEventListener('resize', marca);
+    marca();
+  }
 
   /* ---------- El camino de una carta: el búho cruza el mapa con el scroll ---------- */
   const camino = $('#camino'), ruta = $('#ruta'), buho = $('#buho');
