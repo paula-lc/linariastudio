@@ -54,4 +54,3 @@ En local: `npm run dev` + `stripe listen --forward-to localhost:8787/webhook --e
       Revisar con la gestoría si las facturas de Stripe cumplen Verifactu.
 - [ ] Métodos de pago (Bizum, Apple Pay, Google Pay…): se activan en el Dashboard, no en el código.
 - [ ] Webhook en modo real con su propio secreto.
-- [ ] La web promete «pausar»: el portal de Stripe permite cancelar pero no pausar. Cambiar el texto o pausar a mano.
