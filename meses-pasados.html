@@ -67,7 +67,6 @@
           <svg class="ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
           <p class="intro">Las cartas que ya hicieron su viaje, separadas por maestra. Si llegaste tarde a alguna, todavía puedes pedirla suelta.</p>
         </header>
-        <p class="archivo__ejemplo" hidden>Muestra provisional: estas cartas son de ejemplo hasta que salgan las primeras entregas.</p>
 
         <div class="pestanas" role="tablist" aria-label="Elige maestra">
           <button class="pestana" role="tab" id="tab-driade" type="button" aria-selected="true" aria-controls="archivo" data-maestra="driade">Dríade <small>Melisa</small></button>
@@ -90,6 +89,10 @@
             </div>
           </article>
         </div>
+        <div class="archivo__vacio" role="tabpanel" aria-labelledby="tab-driade" hidden>
+          <p class="archivo__vacio-txt" data-i18n-skip></p>
+          <a class="boton" href="index.html#recetario">Apúntate al Mail Club</a>
+        </div>
         <noscript><p class="pronto__nota">Activa JavaScript para ver el archivo.</p></noscript>
       </div>
     </section>
@@ -102,7 +105,7 @@
       <nav class="pie__nav" aria-label="Pie de página">
         <a href="index.html#recetario">Mail Club</a><a href="eventos.html">Eventos</a><a href="editorial.html">Editorial</a><a href="tienda.html">Tienda</a><a href="meses-pasados.html">Meses pasados</a><a href="index.html#remitentes">Sobre nosotras</a>
       </nav>
-      <p class="pie__correo"><a href="mailto:hola@linariastudio.com">hola@linariastudio.com</a></p>
+      <p class="pie__correo"><a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a></p>
       <p class="pie__firma">Escrito a mano (más o menos) en Barcelona · Linaria Studio</p>
     </div>
   </footer>

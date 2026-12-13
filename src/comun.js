@@ -156,7 +156,7 @@ export function textoItem(it) {
     nombre: it.meses === 1 ? t('Regalo · 1 mes · {quien}', { quien }) : t('Regalo · {n} meses · {quien}', { n: it.meses, quien }),
     detalle: t('Cumpleaños de quien lo recibe: {mes}', { mes: nombreMes(it.cumple) }) + reserva,
   };
-  if (it.tipo === 'mes') return { nombre: t('Carta de {mes} · {quien}', { mes: t(it.mes).toLocaleLowerCase(), quien }), detalle: t(it.tema) };
+  if (it.tipo === 'mes') return { nombre: t('Carta de {mes} de {anio} · {quien}', { mes: t(it.mes).toLocaleLowerCase(), anio: it.anio, quien }), detalle: t(it.tema) };
   return { nombre: it.nombre, detalle: it.detalle };
 }
 
@@ -237,9 +237,10 @@ function montaCesta() {
   lista = $('.cajon__lista', cajon);
 
   try { cesta = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (_) { cesta = []; }
-  // fuera lo que se guardó con el formato anterior (precios viejos y la carta por encargo, ya retirada)
+  // fuera lo que se guardó con el formato anterior (precios viejos, la carta por encargo, ya retirada,
+  // y las cartas sueltas de ejemplo, que no llevaban año)
   const antes = cesta.length;
-  cesta = cesta.filter(it => it && it.v >= 2);
+  cesta = cesta.filter(it => it && it.v >= 2 && (it.tipo !== 'mes' || it.anio));
   if (cesta.length !== antes) guarda();
   pintaCesta();
 

@@ -632,7 +632,6 @@
   box-shadow: inset 0 0 0 3px var(--papel), inset 0 0 0 4px color-mix(in srgb, var(--fondo) 35%, transparent), 0 4px 10px -6px rgba(20, 10, 5, .5);
   rotate: -1.5deg;
 }
-.ident__firma span { display: block; font-family: "Homemade Apple", cursive; font-size: 20px; line-height: 1.4; color: var(--tinta); rotate: -3deg; }
 .ident__firma-img { display: block; width: 160px; height: auto; rotate: -3deg; }
 .ident__firma small { font-family: var(--maquina); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--fondo); border-top: 1px solid color-mix(in srgb, var(--fondo) 40%, transparent); padding-top: 3px; align-self: stretch; text-align: right; }
 
@@ -680,7 +679,6 @@
   .ident__firma { grid-area: firma; justify-self: stretch; min-width: 0; margin-top: 18px; }
   .ident__firma-img { width: 100%; max-width: 160px; }
   .ident__firma { padding-inline: 10px; }
-  .ident__firma span { font-size: min(15px, 2.6cqw); white-space: nowrap; }
   .ident__firma small { letter-spacing: .12em; }
   .ident__girar { grid-area: girar; justify-self: center; margin-top: 18px; }
   /* el sello pisa la esquina superior derecha del retrato */
@@ -981,4 +979,73 @@
 .servicio:focus-visible { outline-color: var(--lima); outline-offset: 6px; }
 @media (max-width: 860px) {
   .servicios { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+}
+
+/* ==========================================================
+   Transiciones entre secciones
+   Cada sección con fondo propio entra con un borde de papel ondulado (en su color, encima de la
+   anterior) y, sobre cada titular, un caminito de puntos se dibuja al bajar, como la ruta del búho.
+   ========================================================== */
+:root {
+  /* puntos que bajan y un brillito al final */
+  --caminito: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 72'%3E%3Cg%3E%3Ccircle cx='8' cy='3' r='1.6'/%3E%3Ccircle cx='8.6' cy='13' r='1.6'/%3E%3Ccircle cx='7.6' cy='23' r='1.6'/%3E%3Ccircle cx='8.4' cy='33' r='1.6'/%3E%3Ccircle cx='7.8' cy='43' r='1.6'/%3E%3C/g%3E%3Cpath d='M8 52c.6 4 1.8 5.4 6 6-4.2.6-5.4 2-6 6-.6-4-1.8-5.4-6-6 4.2-.6 5.4-2 6-6z'/%3E%3C/svg%3E");
+  --ola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath d='M0 16c60-9 110 4 170-2s95-12 160-5 120 10 190 3 100-12 170-6 110 9 180 2 120-10 190-4 90 14 140 12V28H0z'/%3E%3C/svg%3E");
+}
+#remitentes, #camino, #preguntas, #mas-alla, #contacto, .pie { position: relative; }
+#remitentes { --ola-color: var(--papel); }
+#camino { --ola-color: var(--beige-hondo); }
+#preguntas, #contacto { --ola-color: var(--papel); }
+#mas-alla { --ola-color: var(--oliva-noche); }
+.pie { --ola-color: var(--oliva); }
+/* el filete recto de arriba sobra: ahora el borde es la ola */
+#remitentes, #camino, #preguntas, #contacto { border-top: 0; }
+#remitentes { border-bottom: 0; }
+#camino, #preguntas { border-bottom: 0; }
+
+#remitentes::before, #camino::before, #preguntas::before, #mas-alla::before, #contacto::before, .pie::before,
+#remitentes::after {
+  content: "";
+  position: absolute; left: 0; right: 0; z-index: 1;
+  height: 26px;
+  background: var(--ola-color);
+  -webkit-mask: var(--ola) 0 0 / 1200px 100% repeat-x;
+  mask: var(--ola) 0 0 / 1200px 100% repeat-x;
+  pointer-events: none;
+}
+#remitentes::before, #camino::before, #preguntas::before, #mas-alla::before, #contacto::before, .pie::before { bottom: calc(100% - 1px); }
+/* la sección que viene detrás de «Remitentes» no tiene fondo propio: la ola cae hacia abajo */
+#remitentes::after { top: calc(100% - 1px); scale: 1 -1; -webkit-mask-position: 340px 0; mask-position: 340px 0; }
+/* desplazadas, para que ninguna ola repita la forma de la anterior */
+#camino::before { -webkit-mask-position: 520px 0; mask-position: 520px 0; }
+#preguntas::before { -webkit-mask-position: 180px 0; mask-position: 180px 0; }
+#mas-alla::before { -webkit-mask-position: 760px 0; mask-position: 760px 0; }
+#contacto::before { -webkit-mask-position: 90px 0; mask-position: 90px 0; }
+
+/* caminito de puntos sobre cada titular */
+#contenido .cabeza::before {
+  content: "";
+  display: block;
+  width: 16px; height: 72px;
+  margin: -28px auto 16px;
+  background: currentColor;
+  -webkit-mask: var(--caminito) center / contain no-repeat;
+  mask: var(--caminito) center / contain no-repeat;
+  color: var(--rosa);
+  opacity: .9;
+}
+#contenido .seccion--noche .cabeza::before { color: var(--lima); }
+@media (max-width: 600px) { #contenido .cabeza::before { height: 56px; margin: -20px auto 12px; } }
+@supports (animation-timeline: view()) {
+  #contenido .cabeza::before {
+    animation: dibujaCamino linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+@keyframes dibujaCamino {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contenido .cabeza::before { animation: none; clip-path: none; }
 }
