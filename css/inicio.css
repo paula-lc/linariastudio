@@ -1097,11 +1097,11 @@
 }
 .servicios .servicio__num::before, .servicios .servicio__num::after { content: none; }
 
-/* foto centrada con marco ornamental: arco rosa, esquinas de filigrana y brillitos */
+/* foto centrada y rectangular, con marco ornamental: filetes rosa y granate, esquinas de filigrana y brillitos */
 .servicio__marco { position: relative; display: block; width: 78%; padding: 14px; }
 .servicios .servicio__img {
   position: relative; display: block; width: 100%; aspect-ratio: 4 / 4.6; overflow: hidden;
-  border-radius: 999px 999px 8px 8px;
+  border-radius: 2px;
   box-shadow: 0 0 0 3px var(--papel), 0 0 0 5px var(--rosa), 0 0 0 9px var(--papel), 0 0 0 10px rgba(98, 30, 62, .35);
 }
 .servicios .servicio__img img { filter: none; }
