@@ -451,7 +451,13 @@ body:has(.barra-superior) { padding-top: var(--alto-barra, 0px); }
 .seccion--noche .titulo { color: var(--beige); }
 .seccion--noche .titulo em, .seccion--noche .antetitulo, .seccion--noche .ramita { color: var(--lima); }
 .centro { text-align: center; }
-@media (max-width: 600px) { .seccion { padding-block: 68px 76px; } .cabeza { margin-bottom: 36px; } body { font-size: 18px; } }
+@media (max-width: 600px) {
+  .seccion { padding-block: 68px 76px; }
+  /* en móvil, 16 px de margen lateral dejaban el texto pegado al borde */
+  .seccion { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+  .cabeza { margin-bottom: 36px; }
+  body { font-size: 18px; }
+}
 
 /* revelado al hacer scroll */
 .revela.espera { opacity: 0; translate: 0 28px; }

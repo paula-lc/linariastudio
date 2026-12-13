@@ -987,6 +987,8 @@
    Cada sección con fondo propio entra con una ola orgánica (en su color, encima de la anterior) y, sobre cada titular, un caminito de puntos se dibuja al bajar, como la ruta del búho.
    ========================================================== */
 :root {
+  /* alto de las olas: también se suma al final de la sección anterior para que no le pise el contenido */
+  --ola-alto: clamp(54px, 7vw, 110px);
   /* puntos que bajan y un brillito al final */
   --caminito: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 72'%3E%3Cg%3E%3Ccircle cx='8' cy='3' r='1.6'/%3E%3Ccircle cx='8.6' cy='13' r='1.6'/%3E%3Ccircle cx='7.6' cy='23' r='1.6'/%3E%3Ccircle cx='8.4' cy='33' r='1.6'/%3E%3Ccircle cx='7.8' cy='43' r='1.6'/%3E%3C/g%3E%3Cpath d='M8 52c.6 4 1.8 5.4 6 6-4.2.6-5.4 2-6 6-.6-4-1.8-5.4-6-6 4.2-.6 5.4-2 6-6z'/%3E%3C/svg%3E");
   --ola-remitentes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23fcfaf3'%3E%3Cpath opacity='.45' d='M0 100L0 39.0C49 36.7 204 23.7 293 24.8C381 25.9 453 46.5 531 45.7C609 45.0 690 21.5 760 20.4C831 19.2 871 39.6 953 39.0C1035 38.3 1170 16.6 1251 16.5C1332 16.3 1409 34.3 1440 37.9L1440 100Z'/%3E%3Cpath d='M0 100L0 77.3C47 72.0 200 47.6 285 45.5C369 43.4 446 67.3 508 64.8C569 62.2 567 28.8 654 30.4C741 31.9 927 73.9 1029 74.1C1132 74.3 1198 32.9 1267 31.5C1335 30.1 1411 59.9 1440 65.6L1440 100Z'/%3E%3C/g%3E%3C/svg%3E");
@@ -1015,7 +1017,7 @@
 #remitentes::after {
   content: "";
   position: absolute; left: -12%; z-index: 1;
-  width: 124%; height: clamp(54px, 7vw, 110px);
+  width: 124%; height: var(--ola-alto);
   /* las gotas y brillitos van en su propia capa, sin estirar, para que sean redondas */
   background: var(--gotas) 0 0 / auto 100% repeat-x, var(--ola) center / 100% 100% no-repeat;
   pointer-events: none;
@@ -1069,22 +1071,67 @@
 }
 
 /* ---------- «Más allá del sobre»: tirada de tarot ----------
-   Las tres cartas se solapan en abanico. Al pasar el ratón (o el foco del teclado) por una, esa se
-   endereza y sube, y las demás se apartan hacia los lados. En móvil se deslizan de lado. */
+   Cartas rosas con borde blanco: numeral arriba, foto con marco ornamental, rótulo granate y una
+   breve descripción. Se solapan en abanico; al pasar el ratón (o el foco del teclado) por una,
+   esa se endereza y sube y las demás se apartan. En móvil se deslizan de lado. */
 .servicios .servicio {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 18px 22px 26px;
+  color: var(--tinta);
   background:
-    radial-gradient(120% 70% at 50% 0%, rgba(198, 201, 84, .10), transparent 60%),
-    #353d1c;
-  border-radius: 14px;
+    radial-gradient(90% 55% at 50% 30%, rgba(255, 255, 255, .55), transparent 70%),
+    linear-gradient(180deg, var(--rosa-claro), #ecbfc2);
+  border: 0;
+  border-radius: 16px;
   box-shadow:
-    inset 0 0 0 6px #353d1c, inset 0 0 0 7px rgba(198, 201, 84, .35),
-    inset 0 0 0 11px #353d1c, inset 0 0 0 12px rgba(198, 201, 84, .18),
-    0 24px 40px -22px rgba(0, 0, 0, .7);
-  padding: 20px 18px 28px;
+    inset 0 0 0 7px var(--papel),                 /* borde blanco de la carta */
+    inset 0 0 0 14px #ecc6c8,                     /* franja rosa */
+    inset 0 0 0 15px rgba(98, 30, 62, .45),       /* filete granate interior */
+    0 26px 40px -22px rgba(0, 0, 0, .75);
 }
-.servicios .servicio__img { border-radius: 999px 999px 6px 6px; }
-.servicios .servicio__num { margin-top: 14px; letter-spacing: .3em; }
-.servicios .servicio__num::before, .servicios .servicio__num::after { content: "✦"; margin-inline: 10px; font-size: 11px; font-style: normal; vertical-align: middle; opacity: .7; }
+.servicios .servicio__num {
+  margin: 6px 0 10px;
+  font-family: var(--maquina); font-style: normal; font-weight: 700;
+  font-size: 16px; letter-spacing: .32em;
+  color: var(--granate);
+}
+.servicios .servicio__num::before, .servicios .servicio__num::after { content: none; }
+
+/* foto centrada con marco ornamental: arco rosa, esquinas de filigrana y brillitos */
+.servicio__marco { position: relative; display: block; width: 78%; padding: 14px; }
+.servicios .servicio__img {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 4.6; overflow: hidden;
+  border-radius: 999px 999px 8px 8px;
+  box-shadow: 0 0 0 3px var(--papel), 0 0 0 5px var(--rosa), 0 0 0 9px var(--papel), 0 0 0 10px rgba(98, 30, 62, .35);
+}
+.servicios .servicio__img img { filter: none; }
+.servicio__esquina { position: absolute; width: 40px; height: 40px; color: var(--granate); pointer-events: none; z-index: 1; }
+.servicio__esquina--a { top: -8px; left: -10px; }
+.servicio__esquina--b { top: -8px; right: -10px; scale: -1 1; }
+.servicio__esquina--c { bottom: -8px; left: -10px; scale: 1 -1; }
+.servicio__esquina--d { bottom: -8px; right: -10px; scale: -1 -1; }
+.servicio__brillo { position: absolute; fill: var(--granate); pointer-events: none; animation: titila 3.2s ease-in-out infinite; }
+.servicio__brillo--1 { width: 14px; top: 26%; left: -16px; }
+.servicio__brillo--2 { width: 10px; top: 12%; right: -12px; animation-delay: -1.1s; fill: var(--rosa); }
+.servicio__brillo--3 { width: 12px; bottom: 18%; right: -18px; animation-delay: -2.2s; }
+@keyframes titila { 0%, 100% { opacity: .25; scale: .7; } 50% { opacity: 1; scale: 1; } }
+
+/* rótulo, como la placa de una carta de tarot */
+.servicios .servicio__placa {
+  align-self: stretch;
+  margin: 22px 4px 0; padding: 11px 10px 9px;
+  background: var(--granate); color: var(--beige);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--granate), inset 0 0 0 3px rgba(247, 243, 232, .45);
+  font-family: var(--maquina); font-weight: 700; font-size: 14px; line-height: 1.2;
+  letter-spacing: .26em; text-transform: uppercase; text-align: center;
+}
+.servicios .servicio__placa::before, .servicios .servicio__placa::after { content: "✦"; margin-inline: 10px; color: var(--rosa); font-size: 11px; }
+.servicios .servicio p { flex: 1; margin: 16px 0 20px; padding-inline: 6px; font-size: 17.5px; line-height: 1.45; color: var(--tinta-suave); }
+.servicios .servicio__ir { background: var(--granate); color: var(--beige); box-shadow: 0 3px 0 var(--granate-hondo); }
+.servicios .servicio:hover .servicio__ir { background: #7a2a4f; box-shadow: 0 5px 0 var(--granate-hondo); }
+.servicios .servicio:focus-visible { outline: 3px solid var(--lima); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .servicio__brillo { animation: none; opacity: .8; } }
 
 @media (min-width: 861px) {
   .servicios {
@@ -1107,11 +1154,9 @@
   .servicios .servicio:is(:hover, :focus-visible) {
     --giro: 0deg; --y: -18px;
     z-index: 3; scale: 1.04;
-    border-color: var(--lima);
     box-shadow:
-      inset 0 0 0 6px #353d1c, inset 0 0 0 7px rgba(198, 201, 84, .6),
-      inset 0 0 0 11px #353d1c, inset 0 0 0 12px rgba(198, 201, 84, .3),
-      0 34px 50px -20px rgba(0, 0, 0, .8), 0 0 40px -6px rgba(198, 201, 84, .25);
+      inset 0 0 0 7px var(--papel), inset 0 0 0 14px #ecc6c8, inset 0 0 0 15px rgba(98, 30, 62, .45),
+      0 34px 50px -20px rgba(0, 0, 0, .8), 0 0 46px -4px rgba(217, 130, 141, .55);
   }
   /* las de su izquierda se apartan a la izquierda; las de su derecha, a la derecha */
   .servicios .servicio:has(+ .servicio:is(:hover, :focus-visible)) { --x: -70px; --giro: -13deg; --y: 30px; }
@@ -1126,7 +1171,7 @@
   /* en móvil: una fila que se desliza, con las cartas un poco giradas */
   .servicios {
     display: flex; gap: 0; max-width: none;
-    margin-inline: calc(var(--gutter) * -1);
+    margin-inline: -22px;
     padding: 26px 12vw 34px;
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
@@ -1135,4 +1180,18 @@
   .servicios .servicio:nth-child(1) { rotate: -3deg; }
   .servicios .servicio:nth-child(3) { rotate: 3deg; }
   .servicios .servicio:nth-child(2) { z-index: 1; }
+}
+
+/* ---------- Espaciados ----------
+   Cada ola se monta sobre el final de la sección anterior. Ese final crece lo que mide la ola,
+   para que el contenido (botones, cartas, pasos) no quede pegado ni tapado por ella. */
+.apertura { padding-bottom: calc(88px + var(--ola-alto) * .8); }
+#recetario, #preguntas, #contacto { padding-bottom: calc(104px + var(--ola-alto) * .8); }
+#recetario { padding-top: calc(96px + var(--ola-alto) * .6); } /* aquí cae la ola de «Remitentes» */
+#mas-alla { padding-bottom: calc(150px + var(--ola-alto) * .8); } /* las cartas giradas bajan más */
+.camino__fijo { padding-bottom: calc(80px + var(--ola-alto) * .8); }
+@media (max-width: 600px) {
+  #recetario, #preguntas, #contacto { padding-bottom: calc(76px + var(--ola-alto) * .8); }
+  #recetario { padding-top: calc(68px + var(--ola-alto) * .6); }
+  #mas-alla { padding-bottom: calc(76px + var(--ola-alto) * .8); }
 }
