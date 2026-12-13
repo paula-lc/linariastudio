@@ -983,43 +983,52 @@
 
 /* ==========================================================
    Transiciones entre secciones
-   Cada sección con fondo propio entra con un borde de papel ondulado (en su color, encima de la
-   anterior) y, sobre cada titular, un caminito de puntos se dibuja al bajar, como la ruta del búho.
+   Cada sección con fondo propio entra con una ola orgánica (en su color, encima de la anterior) y, sobre cada titular, un caminito de puntos se dibuja al bajar, como la ruta del búho.
    ========================================================== */
 :root {
   /* puntos que bajan y un brillito al final */
   --caminito: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 72'%3E%3Cg%3E%3Ccircle cx='8' cy='3' r='1.6'/%3E%3Ccircle cx='8.6' cy='13' r='1.6'/%3E%3Ccircle cx='7.6' cy='23' r='1.6'/%3E%3Ccircle cx='8.4' cy='33' r='1.6'/%3E%3Ccircle cx='7.8' cy='43' r='1.6'/%3E%3C/g%3E%3Cpath d='M8 52c.6 4 1.8 5.4 6 6-4.2.6-5.4 2-6 6-.6-4-1.8-5.4-6-6 4.2-.6 5.4-2 6-6z'/%3E%3C/svg%3E");
-  --ola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath d='M0 16c60-9 110 4 170-2s95-12 160-5 120 10 190 3 100-12 170-6 110 9 180 2 120-10 190-4 90 14 140 12V28H0z'/%3E%3C/svg%3E");
+  --ola-remitentes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23fcfaf3'%3E%3Cpath opacity='.45' d='M0 100L0 39.0C49 36.7 204 23.7 293 24.8C381 25.9 453 46.5 531 45.7C609 45.0 690 21.5 760 20.4C831 19.2 871 39.6 953 39.0C1035 38.3 1170 16.6 1251 16.5C1332 16.3 1409 34.3 1440 37.9L1440 100Z'/%3E%3Cpath d='M0 100L0 77.3C47 72.0 200 47.6 285 45.5C369 43.4 446 67.3 508 64.8C569 62.2 567 28.8 654 30.4C741 31.9 927 73.9 1029 74.1C1132 74.3 1198 32.9 1267 31.5C1335 30.1 1411 59.9 1440 65.6L1440 100Z'/%3E%3Ccircle cx='410' cy='9' r='4.1' opacity='.5'/%3E%3Ccircle cx='649' cy='23' r='4.3' opacity='.5'/%3E%3Ccircle cx='888' cy='17' r='4.8' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ola-remitentes-abajo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23fcfaf3'%3E%3Cpath opacity='.45' d='M0 100L0 37.6C49 33.1 227 9.3 297 10.5C367 11.7 347 44.9 420 45.0C493 45.1 645 11.1 733 11.2C821 11.2 871 46.0 949 45.2C1028 44.5 1123 8.0 1204 6.6C1286 5.1 1401 31.6 1440 36.6L1440 100Z'/%3E%3Cpath d='M0 100L0 66.0C40 60.1 171 30.2 240 30.9C308 31.6 328 69.5 411 70.1C494 70.7 649 35.0 738 34.3C828 33.7 867 63.9 950 66.2C1034 68.6 1157 47.1 1239 48.5C1321 50.0 1406 70.6 1440 75.1L1440 100Z'/%3E%3Ccircle cx='1152' cy='25' r='3.5' opacity='.5'/%3E%3Ccircle cx='1290' cy='18' r='5.3' opacity='.5'/%3E%3Ccircle cx='333' cy='17' r='5.3' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ola-camino: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23efe8d6'%3E%3Cpath opacity='.45' d='M0 100L0 35.3C46 32.2 188 13.3 275 16.9C362 20.5 438 56.0 523 56.7C607 57.4 705 21.4 784 21.2C862 21.0 915 57.8 995 55.7C1074 53.6 1187 10.3 1261 8.6C1335 7.0 1410 39.4 1440 45.6L1440 100Z'/%3E%3Cpath d='M0 100L0 79.2C56 72.7 229 42.6 334 40.3C440 38.0 519 63.5 634 65.4C749 67.3 892 51.0 1026 51.9C1160 52.7 1371 67.5 1440 70.6L1440 100Z'/%3E%3Ccircle cx='1034' cy='9' r='4.7' opacity='.5'/%3E%3Ccircle cx='654' cy='10' r='5.9' opacity='.5'/%3E%3Ccircle cx='126' cy='22' r='5.9' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ola-preguntas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23fcfaf3'%3E%3Cpath opacity='.45' d='M0 100L0 50.4C34 46.5 116 29.2 206 26.9C295 24.6 435 38.5 537 36.6C639 34.8 707 16.1 816 15.9C925 15.7 1089 36.1 1193 35.3C1297 34.5 1399 15.1 1440 11.1L1440 100Z'/%3E%3Cpath d='M0 100L0 72.1C42 66.3 173 35.2 255 37.0C336 38.8 406 80.7 489 82.7C572 84.7 668 52.1 751 49.1C834 46.1 916 66.2 989 64.8C1062 63.4 1113 40.2 1188 40.6C1264 41.1 1398 63.3 1440 67.8L1440 100Z'/%3E%3Ccircle cx='378' cy='22' r='2.9' opacity='.5'/%3E%3Ccircle cx='576' cy='14' r='3.7' opacity='.5'/%3E%3Ccircle cx='437' cy='9' r='4.1' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ola-mas-alla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%232e3518'%3E%3Cpath opacity='.45' d='M0 100L0 48.2C51 44.7 227 28.7 304 27.3C382 25.9 406 42.8 465 39.6C523 36.4 565 7.2 655 8.0C745 8.8 925 43.8 1006 44.4C1087 45.0 1069 11.1 1142 11.6C1214 12.1 1390 41.5 1440 47.5L1440 100Z'/%3E%3Cpath d='M0 100L0 76.6C72 72.8 324 54.1 431 53.9C537 53.7 540 77.7 639 75.3C737 73.0 887 38.3 1020 40.0C1154 41.7 1370 77.8 1440 85.4L1440 100Z'/%3E%3Ccircle cx='176' cy='23' r='3.5' opacity='.5'/%3E%3Ccircle cx='293' cy='10' r='3.6' opacity='.5'/%3E%3Ccircle cx='1099' cy='11' r='4.5' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ola-contacto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23fcfaf3'%3E%3Cpath opacity='.45' d='M0 100L0 56.8C47 50.5 179 19.5 283 18.5C386 17.6 535 52.8 622 51.2C708 49.7 727 8.2 802 9.3C877 10.3 967 58.0 1073 57.6C1179 57.2 1379 15.2 1440 6.8L1440 100Z'/%3E%3Cpath d='M0 100L0 71.2C47 68.5 160 56.4 282 55.1C403 53.8 597 67.2 728 63.1C859 59.0 950 27.0 1069 30.5C1187 34.1 1378 75.5 1440 84.5L1440 100Z'/%3E%3Ccircle cx='604' cy='12' r='3.7' opacity='.5'/%3E%3Ccircle cx='558' cy='25' r='3.2' opacity='.5'/%3E%3Ccircle cx='380' cy='19' r='4.4' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --ola-pie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cg fill='%23667436'%3E%3Cpath opacity='.45' d='M0 100L0 57.9C56 50.4 241 16.1 337 12.8C434 9.5 491 38.2 580 38.1C668 38.0 774 11.7 866 12.1C958 12.5 1038 40.4 1134 40.7C1229 41.0 1389 18.2 1440 13.7L1440 100Z'/%3E%3Cpath d='M0 100L0 76.4C58 72.3 242 50.9 346 52.2C450 53.4 525 87.2 623 84.0C721 80.8 858 34.8 933 32.9C1007 30.9 985 69.1 1070 72.3C1154 75.4 1378 55.2 1440 51.8L1440 100Z'/%3E%3Ccircle cx='208' cy='10' r='2.6' opacity='.5'/%3E%3Ccircle cx='815' cy='16' r='5.5' opacity='.5'/%3E%3Ccircle cx='648' cy='26' r='4.5' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
 }
-#remitentes, #camino, #preguntas, #mas-alla, #contacto, .pie { position: relative; }
-#remitentes { --ola-color: var(--papel); }
-#camino { --ola-color: var(--beige-hondo); }
-#preguntas, #contacto { --ola-color: var(--papel); }
-#mas-alla { --ola-color: var(--oliva-noche); }
-.pie { --ola-color: var(--oliva); }
-/* el filete recto de arriba sobra: ahora el borde es la ola */
+#remitentes, #camino, #preguntas, #mas-alla, #contacto, .pie { position: relative; overflow-x: clip; }
+/* el filete recto sobra: ahora el borde es la ola */
 #remitentes, #camino, #preguntas, #contacto { border-top: 0; }
-#remitentes { border-bottom: 0; }
-#camino, #preguntas { border-bottom: 0; }
+#remitentes, #camino, #preguntas { border-bottom: 0; }
 
+/* Cada ola es un dibujo distinto con dos capas (una translúcida detrás) y unas gotas sueltas.
+   Es algo más ancha que la pantalla y se mece despacio de lado a lado, como agua. */
 #remitentes::before, #camino::before, #preguntas::before, #mas-alla::before, #contacto::before, .pie::before,
 #remitentes::after {
   content: "";
-  position: absolute; left: 0; right: 0; z-index: 1;
-  height: 26px;
-  background: var(--ola-color);
-  -webkit-mask: var(--ola) 0 0 / 1200px 100% repeat-x;
-  mask: var(--ola) 0 0 / 1200px 100% repeat-x;
+  position: absolute; left: -12%; z-index: 1;
+  width: 124%; height: clamp(54px, 7vw, 110px);
+  background: var(--ola) center / 100% 100% no-repeat;
   pointer-events: none;
+  animation: meceOla 22s ease-in-out infinite alternate;
 }
-#remitentes::before, #camino::before, #preguntas::before, #mas-alla::before, #contacto::before, .pie::before { bottom: calc(100% - 1px); }
+#remitentes::before, #camino::before, #preguntas::before, #mas-alla::before, #contacto::before, .pie::before { bottom: calc(100% - 2px); }
+#remitentes::before { --ola: var(--ola-remitentes); }
+#camino::before { --ola: var(--ola-camino); animation-duration: 26s; animation-delay: -7s; }
+#preguntas::before { --ola: var(--ola-preguntas); animation-duration: 19s; animation-delay: -3s; }
+#mas-alla::before { --ola: var(--ola-mas-alla); animation-duration: 24s; animation-delay: -11s; }
+#contacto::before { --ola: var(--ola-contacto); animation-duration: 21s; animation-delay: -5s; }
+.pie::before { --ola: var(--ola-pie); animation-duration: 25s; animation-delay: -9s; }
 /* la sección que viene detrás de «Remitentes» no tiene fondo propio: la ola cae hacia abajo */
-#remitentes::after { top: calc(100% - 1px); scale: 1 -1; -webkit-mask-position: 340px 0; mask-position: 340px 0; }
-/* desplazadas, para que ninguna ola repita la forma de la anterior */
-#camino::before { -webkit-mask-position: 520px 0; mask-position: 520px 0; }
-#preguntas::before { -webkit-mask-position: 180px 0; mask-position: 180px 0; }
-#mas-alla::before { -webkit-mask-position: 760px 0; mask-position: 760px 0; }
-#contacto::before { -webkit-mask-position: 90px 0; mask-position: 90px 0; }
+#remitentes::after { --ola: var(--ola-remitentes-abajo); top: calc(100% - 2px); scale: 1 -1; animation-duration: 23s; animation-delay: -14s; }
+@keyframes meceOla {
+  from { translate: -4% 0; }
+  to { translate: 4% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #remitentes::before, #camino::before, #preguntas::before, #mas-alla::before, #contacto::before, .pie::before,
+  #remitentes::after { animation: none; }
+}
 
 /* caminito de puntos sobre cada titular */
 #contenido .cabeza::before {
