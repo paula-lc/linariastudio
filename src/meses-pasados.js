@@ -1,6 +1,6 @@
 // Meses pasados: pestañas Dríade / Bruja, cuadrícula por meses y ficha con botón de compra.
 import { anadirACesta } from './comun.js';
-import { MESES_PASADOS, MESES_PASADOS_EJEMPLO, PRECIO_MES_PASADO, MAESTRAS } from './config.js';
+import { MESES_PASADOS, PRECIO_MES_PASADO, MAESTRAS } from './config.js';
 import { t, euros } from './i18n.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -12,7 +12,7 @@ if (panel) {
   const rejilla = $('.archivo__rejilla', panel);
   const detalle = $('.detalle', panel);
   const pestanas = $$('[role="tab"]');
-  $('.archivo__ejemplo').hidden = !MESES_PASADOS_EJEMPLO;
+  const vacio = $('.archivo__vacio');
 
   let maestra = 'driade';
   let indice = 0;
@@ -26,7 +26,20 @@ if (panel) {
       indice = i >= 0 ? i : 0;
     }
   };
-  const escribeHash = () => history.replaceState(null, '', `#${maestra}-${MESES_PASADOS[maestra][indice].mes.toLowerCase()}`);
+  const escribeHash = () => {
+    const c = MESES_PASADOS[maestra][indice];
+    history.replaceState(null, '', c ? `#${maestra}-${c.mes.toLowerCase()}` : `#${maestra}`);
+  };
+
+  // sin cartas de esa maestra: se esconde la cuadrícula y la ficha y sale el aviso
+  const pintaVacio = () => {
+    const sinCartas = !MESES_PASADOS[maestra].length;
+    panel.hidden = sinCartas;
+    vacio.hidden = !sinCartas;
+    if (sinCartas) $('.archivo__vacio-txt', vacio).textContent =
+      t('Todavía no ha salido ninguna carta de {nombre}. En cuanto salga la primera, la guardaremos aquí.', { nombre: MAESTRAS[maestra].corto });
+    return sinCartas;
+  };
 
   const pintaRejilla = () => {
     rejilla.innerHTML = MESES_PASADOS[maestra].map((c, i) => `
@@ -41,6 +54,7 @@ if (panel) {
 
   const pintaDetalle = (animar = true) => {
     const c = MESES_PASADOS[maestra][indice];
+    if (!c) return;
     const img = $('.detalle__img img', detalle);
     img.src = c.img;
     img.alt = t('Ilustración de la carta de {mes}: {tema}', { mes: t(c.mes).toLocaleLowerCase(), tema: t(c.tema) });
@@ -65,6 +79,8 @@ if (panel) {
     });
     panel.dataset.maestra = m;
     panel.setAttribute('aria-labelledby', `tab-${m}`);
+    vacio.setAttribute('aria-labelledby', `tab-${m}`);
+    if (pintaVacio()) return;
     pintaRejilla();
     pintaDetalle();
   };
@@ -94,6 +110,7 @@ if (panel) {
 
   $('.detalle__comprar', detalle).addEventListener('click', e => {
     const c = MESES_PASADOS[maestra][indice];
+    if (!c) return;
     anadirACesta({
       id: `mes-${maestra}-${c.mes.toLowerCase()}`,
       tipo: 'mes', plan: maestra, mes: c.mes, tema: c.tema,
@@ -105,5 +122,5 @@ if (panel) {
   leeHash();
   eligeMaestra(maestra);
   addEventListener('hashchange', () => { leeHash(); eligeMaestra(maestra); });
-  addEventListener('idioma', () => { pintaRejilla(); pintaDetalle(false); });
+  addEventListener('idioma', () => { if (!pintaVacio()) { pintaRejilla(); pintaDetalle(false); } });
 }
