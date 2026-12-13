@@ -35,11 +35,11 @@ export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'ju
 export { euros } from './i18n.js';
 
 // Pagos con Stripe. La clave secreta vive SOLO en el Worker (carpeta worker/), nunca aquí.
-// PAGOS_URL: dirección del Worker desplegado, p. ej. 'https://linaria-pagos.TU-CUENTA.workers.dev'
+// PAGOS_URL: dirección del Worker desplegado (Cloudflare → Workers & Pages → linaria-pagos → Settings → Domains & Routes)
 //   (vacío = el botón de pagar avisa de que los pagos aún no están activos).
 // CUENTA_URL: enlace al portal de clientas de Stripe (lo imprime `npm run catalogo` en worker/).
 //   Ahora es el de MODO PRUEBA: cambiarlo por el de modo real al pasar a producción.
-export const PAGOS_URL = '';
+export const PAGOS_URL = 'https://linaria-pagos.bakethegirl.workers.dev';
 export const CUENTA_URL = 'https://billing.stripe.com/p/login/test_cNiaEX1FL7x30ivaRcdQQ00';
 
 // Formulario de contacto. Vacío = modo de prueba (la postal no se envía).

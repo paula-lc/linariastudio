@@ -301,9 +301,17 @@ export function vaciaCesta() {
 }
 
 /** Los enlaces «#cuenta» llevan al portal de clientas de Stripe. */
+// Los enlaces a «tu cuenta» se escriben como href="#cuenta" en el HTML y en las traducciones.
+// Se resuelven al pulsar (y no reescribiendo el href una vez) porque al cambiar de idioma
+// los textos se vuelven a pintar y el enlace volvería a quedarse en "#cuenta".
 function enlacesCuenta() {
-  if (!CUENTA_URL) return;
-  $$('a[href="#cuenta"]').forEach(a => { a.href = CUENTA_URL; a.rel = 'noopener'; });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#cuenta"]');
+    if (!a) return;
+    e.preventDefault();
+    if (CUENTA_URL) location.assign(CUENTA_URL);
+    else location.assign(enPortada() ? '#contacto' : 'index.html#contacto');
+  });
 }
 
 const salta =() => nums.forEach(n => { n.classList.remove('is-salta'); void n.offsetWidth; n.classList.add('is-salta'); });
@@ -343,12 +351,33 @@ export function anadirACesta(item, desde) {
   vuela(desde, () => { pintaCesta(); salta(); abreCesta(); });
 }
 
-/* ---------- Carta de bienvenida (una sola vez) ---------- */
+/* ---------- Carta de bienvenida: invita a suscribirse al entrar en la web ----------
+   Sale a los pocos segundos de entrar. Si la cierran («Ahora no» o la ✕), vuelve a salir pasados
+   DIAS_SI_CIERRA días; si pulsan «Elegir mis cartas», pasados DIAS_SI_ELIGE. Después de pagar
+   (página de gracias) no vuelve a salir. Para verla siempre al probar: añade ?bienvenida a la dirección. */
+const CLAVE_B = 'linaria-bienvenida';
+const DIAS_SI_CIERRA = 7;
+const DIAS_SI_ELIGE = 30;
+const DIA = 864e5;
+/** Recuerda qué hizo la visitante con la carta: 'cierra', 'elige' o 'suscrita'. */
+export function recuerdaBienvenida(accion) {
+  try { localStorage.setItem(CLAVE_B, JSON.stringify({ accion, cuando: Date.now() })); } catch (_) {}
+}
+function tocaBienvenida() {
+  if (new URLSearchParams(location.search).has('bienvenida')) return true;
+  let r;
+  try { r = localStorage.getItem(CLAVE_B); } catch (_) { return false; }
+  if (!r) return true;
+  let v;
+  try { v = JSON.parse(r); } catch (_) { v = null; }
+  // formato antiguo: solo la fecha, sin acción. Cuenta como cerrada.
+  if (!v || typeof v !== 'object') v = { accion: 'cierra', cuando: +r || 0 };
+  if (v.accion === 'suscrita') return false;
+  const dias = v.accion === 'elige' ? DIAS_SI_ELIGE : DIAS_SI_CIERRA;
+  return Date.now() - v.cuando > dias * DIA;
+}
 function bienvenida() {
-  const CLAVE_B = 'linaria-bienvenida';
-  let vista = false;
-  try { vista = !!localStorage.getItem(CLAVE_B); } catch (_) { vista = true; }
-  if (vista || !('HTMLDialogElement' in window)) return;
+  if (document.body.dataset.sinBienvenida != null || !tocaBienvenida() || !('HTMLDialogElement' in window)) return;
   document.body.insertAdjacentHTML('beforeend', `
     <dialog class="bienvenida" id="bienvenida" aria-labelledby="bienvenida-titulo">
       <div class="bienvenida__carta">
@@ -361,7 +390,7 @@ function bienvenida() {
         <svg class="bienvenida__ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
         <p class="bienvenida__texto" data-i18n-skip></p>
         <div class="bienvenida__botones">
-          <a class="boton" href="${aRecetario()}" data-cierra>Elegir mis cartas</a>
+          <a class="boton" href="${aRecetario()}" data-cierra data-elige>Elegir mis cartas</a>
           <button class="enlace" type="button" data-cierra>Ahora no</button>
         </div>
       </div>
@@ -380,13 +409,16 @@ function bienvenida() {
     setTimeout(() => d.close(), reduce ? 0 : 320);
   };
   d.addEventListener('cancel', e => { e.preventDefault(); cierra(); });
-  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cierra], .bienvenida__cerrar')) cierra(); });
+  d.addEventListener('click', e => {
+    if (e.target.closest('[data-elige]')) recuerdaBienvenida('elige');
+    if (e.target === d || e.target.closest('[data-cierra], .bienvenida__cerrar')) cierra();
+  });
   setTimeout(() => {
     if (cajon?.open || document.body.classList.contains('menu-abierto')) return; // no interrumpir
-    try { localStorage.setItem(CLAVE_B, String(Date.now())); } catch (_) {}
+    recuerdaBienvenida('cierra'); // si luego elige, se sobrescribe
     d.showModal();
     requestAnimationFrame(() => d.classList.add('is-abierto'));
-  }, 4500);
+  }, 2500);
 }
 
 /* ---------- Arranque ---------- */
