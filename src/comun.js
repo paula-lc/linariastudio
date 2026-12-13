@@ -47,7 +47,16 @@ function cabeceraFija() {
   addEventListener('resize', reserva);
   document.fonts?.ready.then(reserva);
   let pendiente = false;
-  const mira = () => { pendiente = false; barra.classList.toggle('is-mini', scrollY > 40); };
+  // hilo de lectura: crece al bajar y se recoge al subir, con una chispa en la punta
+  const hilo = document.createElement('span');
+  hilo.className = 'hilo-lectura'; hilo.setAttribute('aria-hidden', 'true');
+  barra.append(hilo);
+  const mira = () => {
+    pendiente = false;
+    barra.classList.toggle('is-mini', scrollY > 40);
+    const total = document.documentElement.scrollHeight - innerHeight;
+    barra.style.setProperty('--progreso', total > 0 ? Math.min(1, scrollY / total).toFixed(4) : 0);
+  };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mira); } }, { passive: true });
   mira();
 }
