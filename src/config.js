@@ -53,10 +53,11 @@ export const FORMULARIO_URL = '';
 // y sube su ilustración a assets/img/meses/ (cuadrada o 4:3, unos 800 px de ancho). La ruta de la imagen
 // va dentro de new URL(…) para que Vite la copie al publicar. Ejemplo:
 //   bruja: [
-//     { mes: 'Enero', tema: 'El caldero de año nuevo', img: new URL('../assets/img/meses/bruja-enero.webp', import.meta.url).href,
+//     { mes: 'Enero', anio: 2027, tema: 'El caldero de año nuevo', img: new URL('../assets/img/meses/bruja-enero.webp', import.meta.url).href,
 //       texto: 'Lo que cuenta la carta, en una o dos frases.' },
 //   ],
-// «mes» va en castellano con mayúscula (Enero, Febrero…). Para el català y el euskara, añade el tema
+// «mes» va en castellano con mayúscula (Enero, Febrero…) y «anio» es el año de la carta: así Enero de 2027
+// y Enero de 2028 son cartas distintas (también en la cesta y en el pago). Para el català y el euskara, añade el tema
 // y el texto también en src/i18n/ca.js y src/i18n/eu.js.
 export const PRECIO_MES_PASADO = 14;
 export const MESES_PASADOS = {

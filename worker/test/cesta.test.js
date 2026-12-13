@@ -7,7 +7,7 @@ test('suscripción + regalo + mes pasado', () => {
   const r = interpretaCesta([
     { id: 'club-ambas', cumple: 3 },
     { id: 'regalo-bruja-6-11', cant: 2 },
-    { id: 'mes-driade-enero', cant: 1 },
+    { id: 'mes-driade-enero-2027', cant: 1 },
   ]);
   assert.equal(r.club.plan, 'ambas');
   assert.equal(r.club.cumple, 3);
@@ -20,10 +20,11 @@ test('rechaza ids desconocidos, dos suscripciones y cestas vacías', () => {
   assert.throws(() => interpretaCesta([{ id: 'club-bruja' }, { id: 'club-driade' }]));
   assert.throws(() => interpretaCesta([{ id: 'regalo-bruja-5-1' }]));
   assert.throws(() => interpretaCesta([]));
+  assert.throws(() => interpretaCesta([{ id: 'mes-bruja-marzo' }]), /no reconocemos/);
 });
 
 test('el precio del navegador se ignora y la cantidad se acota', () => {
-  const r = interpretaCesta([{ id: 'mes-bruja-marzo', precio: 0.01, cant: 999 }]);
+  const r = interpretaCesta([{ id: 'mes-bruja-marzo-2027', precio: 0.01, cant: 999 }]);
   assert.equal(r.sueltos[0].quantity, 10);
   assert.equal('precio' in r.sueltos[0], false);
 });

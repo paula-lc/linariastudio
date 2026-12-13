@@ -45,7 +45,7 @@ const json = (datos, status, headers = {}) =>
  * el precio sale siempre de Stripe, nunca del navegador.
  *   club-{plan}                      suscripción mensual (como mucho una)
  *   regalo-{plan}-{meses}-{cumple}   regalo pagado por adelantado
- *   mes-{plan}-{mes}                 carta suelta de un mes pasado
+ *   mes-{plan}-{mes}-{año}           carta suelta de un mes pasado (p. ej. mes-bruja-enero-2027)
  */
 export function interpretaCesta(items) {
   if (!Array.isArray(items) || !items.length) throw new ErrorCesta('La cesta está vacía.');
@@ -69,7 +69,7 @@ export function interpretaCesta(items) {
       if (!mesValido(m[3])) throw new ErrorCesta('Mes de cumpleaños no válido.');
       sueltos.push({ lookup_key: clave.regalo(m[1], meses), quantity: cant });
       notas.push(`${id} x${cant}${reserva ? ' reserva' : ''}`);
-    } else if ((m = id.match(/^mes-(bruja|driade)-([a-záéíóúñ]{3,12})$/))) {
+    } else if ((m = id.match(/^mes-(bruja|driade)-([a-záéíóúñ]{3,12})-(20\d\d)$/))) {
       sueltos.push({ lookup_key: clave.mesPasado(), quantity: cant });
       notas.push(`${id} x${cant}`);
     } else {

@@ -17,18 +17,19 @@ if (panel) {
   let maestra = 'driade';
   let indice = 0;
 
-  // la pestaña y el mes viajan en la dirección (#bruja-marzo) para poder compartir el enlace
+  // la pestaña, el mes y el año viajan en la dirección (#bruja-marzo-2027) para poder compartir el enlace
+  const clave = c => `${c.mes.toLowerCase()}-${c.anio}`;
   const leeHash = () => {
-    const [m, mes] = decodeURIComponent(location.hash.slice(1)).toLowerCase().split('-');
+    const [m, ...resto] = decodeURIComponent(location.hash.slice(1)).toLowerCase().split('-');
     if (MESES_PASADOS[m]) {
       maestra = m;
-      const i = MESES_PASADOS[m].findIndex(c => c.mes.toLowerCase() === mes);
+      const i = MESES_PASADOS[m].findIndex(c => clave(c) === resto.join('-'));
       indice = i >= 0 ? i : 0;
     }
   };
   const escribeHash = () => {
     const c = MESES_PASADOS[maestra][indice];
-    history.replaceState(null, '', c ? `#${maestra}-${c.mes.toLowerCase()}` : `#${maestra}`);
+    history.replaceState(null, '', c ? `#${maestra}-${clave(c)}` : `#${maestra}`);
   };
 
   // sin cartas de esa maestra: se esconde la cuadrícula y la ficha y sale el aviso
@@ -46,7 +47,7 @@ if (panel) {
       <li>
         <button class="mes-carta" type="button" data-i="${i}" aria-pressed="${i === indice}">
           <span class="mes-carta__img"><img src="${c.img}" alt="" loading="lazy" width="400" height="400"></span>
-          <span class="mes-carta__mes">${t(c.mes)}</span>
+          <span class="mes-carta__mes">${t(c.mes)} <small>${c.anio}</small></span>
           <span class="mes-carta__tema">${t(c.tema)}</span>
         </button>
       </li>`).join('');
@@ -57,14 +58,14 @@ if (panel) {
     if (!c) return;
     const img = $('.detalle__img img', detalle);
     img.src = c.img;
-    img.alt = t('Ilustración de la carta de {mes}: {tema}', { mes: t(c.mes).toLocaleLowerCase(), tema: t(c.tema) });
+    img.alt = t('Ilustración de la carta de {mes} de {anio}: {tema}', { mes: t(c.mes).toLocaleLowerCase(), anio: c.anio, tema: t(c.tema) });
     $('.detalle__maestra', detalle).textContent = t(MAESTRAS[maestra].nombre);
-    $('.detalle__mes', detalle).textContent = t(c.mes);
+    $('.detalle__mes', detalle).innerHTML = `${t(c.mes)} <small>${c.anio}</small>`;
     $('.detalle__tema', detalle).textContent = t(c.tema);
     $('.detalle__desc', detalle).textContent = t(c.texto);
     $('.detalle__cifra', detalle).textContent = euros(PRECIO_MES_PASADO);
     $('.detalle__meses', detalle).innerHTML = MESES_PASADOS[maestra].map((m, i) =>
-      `<button class="chip-mes" type="button" data-i="${i}" aria-pressed="${i === indice}">${t(m.mes)}</button>`).join('');
+      `<button class="chip-mes" type="button" data-i="${i}" aria-pressed="${i === indice}">${t(m.mes)} ${m.anio}</button>`).join('');
     $$('.mes-carta', rejilla).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === indice));
     if (animar && !reduce) { detalle.classList.remove('is-cambia'); void detalle.offsetWidth; detalle.classList.add('is-cambia'); }
   };
@@ -112,8 +113,8 @@ if (panel) {
     const c = MESES_PASADOS[maestra][indice];
     if (!c) return;
     anadirACesta({
-      id: `mes-${maestra}-${c.mes.toLowerCase()}`,
-      tipo: 'mes', plan: maestra, mes: c.mes, tema: c.tema,
+      id: `mes-${maestra}-${clave(c)}`,
+      tipo: 'mes', plan: maestra, mes: c.mes, anio: c.anio, tema: c.tema,
       precio: PRECIO_MES_PASADO,
       unico: true,
     }, e.currentTarget);
