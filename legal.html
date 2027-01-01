@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Información legal · Linaria Studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linaria Studio">
+  <meta property="og:title" content="Información legal · Linaria Studio">
+  <meta property="og:description" content="Aviso legal, privacidad, cookies y condiciones de venta de Linaria Studio.">
+  <meta property="og:url" content="https://linariastudio.es/legal.html">
+  <meta property="og:image" content="https://linariastudio.es/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Aviso legal, privacidad, cookies y condiciones de venta de Linaria Studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script type="module" src="./src/legal.js"></script>
+</head>
+<body data-sin-bienvenida>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="barra-superior">
+    <div class="aviso" role="note"><p>Recibe tu carta con gastos de envío incluidos</p></div>
+    <header class="cabecera">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú">
+        <span class="menu-btn__lineas" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-btn__txt" aria-hidden="true">Menú</span>
+      </button>
+      <nav class="nav nav--izq" aria-label="Principal">
+        <div class="desplegable desplegable--servicios">
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-servicios"><span>Servicios</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <ul class="desplegable__menu" id="menu-servicios">
+            <li><a href="index.html#recetario">Mail Club</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="editorial.html">Editorial</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+          </ul>
+        </div>
+        <a class="nav__link" href="meses-pasados.html">Meses pasados</a>
+      </nav>
+
+      <a class="logo" href="index.html" aria-label="Linaria Studio, inicio">
+        <img src="assets/img/logo.png" alt="" width="800" height="396">
+      </a>
+
+      <nav class="nav nav--der" aria-label="Secundaria">
+        <a class="nav__link" href="index.html#remitentes">Sobre nosotras</a>
+        <div class="desplegable desplegable--idioma">
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-idioma"><span>Idioma</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <ul class="desplegable__menu" id="menu-idioma">
+            <li><button type="button" data-lang="es" lang="es" class="is-activo" aria-pressed="true">Castellano</button></li>
+            <li><button type="button" data-lang="ca" lang="ca" aria-pressed="false">Català</button></li>
+            <li><button type="button" data-lang="eu" lang="eu" aria-pressed="false">Euskara</button></li>
+          </ul>
+        </div>
+        <button class="nav__link cesta__btn" type="button" aria-haspopup="dialog" aria-controls="cesta" aria-expanded="false">
+          <svg class="cesta__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.4c4.6-.3 9-.2 13.6.1l-1.1 11.3c-3.8.3-7.6.3-11.4 0z"/><path d="M8.8 8.2c-.2-3 1.2-4.9 3.2-4.9s3.4 1.9 3.2 4.9"/></svg>
+          <span class="cesta__txt">Cesta</span> (<span class="cesta__num">0</span>)
+        </button>
+      </nav>
+    </header>
+  </div>
+
+  <main id="contenido">
+    <section class="seccion legal">
+      <div class="seccion__caja seccion__caja--estrecha">
+        <header class="cabeza">
+          <p class="antetitulo">Información legal</p>
+          <h1 class="titulo">La letra <em>pequeña</em></h1>
+          <svg class="ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
+          <p class="intro">Quién está detrás de Linaria Studio, qué hacemos con tus datos y cómo funcionan las compras.</p>
+        </header>
+        <nav class="legal__indice" aria-label="Índice de la información legal">
+          <a href="#aviso">Aviso legal</a><a href="#privacidad">Privacidad</a><a href="#cookies">Cookies</a><a href="#condiciones">Condiciones de venta</a>
+        </nav>
+        <p class="legal__borrador" id="legal-borrador" role="note" data-i18n-skip hidden></p>
+        <p class="legal__idioma">Este texto está disponible solo en castellano.</p>
+
+        <div class="legal__texto" lang="es" data-i18n-skip>
+        <section id="aviso" aria-labelledby="t-aviso">
+          <h2 id="t-aviso">Aviso legal</h2>
+          <p>Linaria Studio es el nombre con el que trabajan dos ilustradoras. Cada una vende lo suyo. Para hablar con cualquiera de las dos, escribe a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a>.</p>
+          <h3>Anna Labella Hernandez</h3>
+          <p>Ilustra a Morna, la bruja.</p>
+          <dl class="legal__datos">
+            <div><dt>NIF</dt><dd><mark class="hueco" data-legal="annaNif">[pendiente: NIF]</mark></dd></div>
+            <div><dt>Domicilio</dt><dd><mark class="hueco" data-legal="annaDomicilio">[pendiente: domicilio]</mark></dd></div>
+            <div><dt>Teléfono</dt><dd><mark class="hueco" data-legal="annaTelefono">[pendiente: teléfono]</mark></dd></div>
+          </dl>
+          <h3>Isabel Lara Castillo</h3>
+          <p>Ilustra a Melisa, la dríade.</p>
+          <dl class="legal__datos">
+            <div><dt>NIF</dt><dd><mark class="hueco" data-legal="isabelNif">[pendiente: NIF]</mark></dd></div>
+            <div><dt>Domicilio</dt><dd><mark class="hueco" data-legal="isabelDomicilio">[pendiente: domicilio]</mark></dd></div>
+            <div><dt>Teléfono</dt><dd><mark class="hueco" data-legal="isabelTelefono">[pendiente: teléfono]</mark></dd></div>
+          </dl>
+          <h3>Uso de la web</h3>
+          <p>Puedes visitar la web libremente. Te pedimos que no la uses para nada ilegal ni que dañe su funcionamiento. Procuramos que la información esté al día; si ves un error, escríbenos y lo corregimos.</p>
+          <h3>Las ilustraciones y los textos</h3>
+          <p>Las ilustraciones, los personajes, las cartas, los textos y el logotipo son obra de las autoras de Linaria Studio o se usan con permiso. No se pueden copiar, vender, modificar ni usar para entrenar sistemas de inteligencia artificial sin su autorización por escrito. Compartir un enlace a la web o una foto de tu carta en tus redes nos parece estupendo.</p>
+          <h3>Enlaces a otras webs</h3>
+          <p>Algunos enlaces llevan a páginas de terceros, como Stripe para los pagos. Cada una tiene sus propias condiciones.</p>
+          <h3>Ley aplicable</h3>
+          <p>Se aplica la ley española. Si compras como consumidora o consumidor, puedes acudir a los tribunales de tu domicilio.</p>
+        </section>
+
+        <section id="privacidad" aria-labelledby="t-privacidad">
+          <h2 id="t-privacidad">Política de privacidad</h2>
+          <p>Anna Labella Hernandez e Isabel Lara Castillo son responsables de tus datos y los cuidan juntas. Su NIF y su domicilio están en el <a href="#aviso">aviso legal</a>. Para cualquier duda, o para usar tus derechos con cualquiera de las dos, escribe a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a>.</p>
+          <h3>Qué datos usamos y para qué</h3>
+          <div class="legal__tabla" tabindex="0" role="region" aria-label="Datos, usos y base legal">
+          <table>
+            <thead><tr><th scope="col">Para qué</th><th scope="col">Qué datos</th><th scope="col">Por qué podemos</th></tr></thead>
+            <tbody>
+              <tr><td>Cobrar y enviar tu pedido, y gestionar tu suscripción</td><td>Nombre, correo, teléfono, dirección, compras y el mes de tu cumpleaños</td><td>Es necesario para cumplir el contrato</td></tr>
+              <tr><td>Hacer facturas y cumplir con Hacienda</td><td>Datos de facturación y de pago (no vemos el número de tu tarjeta)</td><td>Nos obliga la ley</td></tr>
+              <tr><td>Contestar a tus mensajes y presupuestos</td><td>Nombre, correo y lo que nos escribas</td><td>Lo has pedido tú</td></tr>
+              <tr><td>Atender desistimientos, devoluciones y reclamaciones</td><td>Nombre, correo y datos del pedido</td><td>Nos obliga la ley</td></tr>
+              <tr><td>Mantener la web y los pagos seguros</td><td>Dirección IP y datos técnicos de la conexión</td><td>Interés legítimo en evitar fraudes y ataques</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>No hacemos publicidad con tus datos, no los vendemos y no tomamos decisiones automáticas sobre ti. Los datos del pago y del envío son obligatorios: sin ellos no podemos mandarte nada.</p>
+          <h3>Si haces un regalo</h3>
+          <p>Nos das los datos de otra persona (su nombre, su dirección y el mes de su cumpleaños). Los usamos solo para enviarle sus cartas. Cuéntale que nos los has dado y dónde puede leer esta página.</p>
+          <h3>Quién más los trata</h3>
+          <ul>
+            <li><strong>Stripe</strong>: cobra los pagos, emite las facturas y guarda tu cuenta de suscripción.</li>
+            <li><strong>Cloudflare</strong>: aloja el servicio que conecta la cesta con Stripe.</li>
+            <li><strong>GitHub</strong>: aloja esta web.</li>
+            <li><strong>Google Fonts</strong>: sirve las tipografías y, al hacerlo, recibe tu dirección IP.</li>
+            <li><strong>Servicio postal</strong>: recibe el nombre y la dirección del sobre.</li>
+            <li><strong>Otros proveedores</strong> (correo, gestoría, preparación de envíos): <mark class="hueco" data-legal="proveedores">[pendiente: quién más ve los datos]</mark></li>
+          </ul>
+          <p>También los damos a las administraciones públicas cuando la ley nos obliga. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso se aplican las garantías del Reglamento General de Protección de Datos, como una decisión de adecuación o las cláusulas contractuales tipo.</p>
+          <h3>Cuánto tiempo los guardamos</h3>
+          <p>Los de tu pedido o suscripción, mientras dure la relación. Después los conservamos bloqueados durante los plazos que marcan las leyes fiscales y mercantiles (hasta seis años para la documentación contable). Los mensajes, hasta resolver tu consulta y mientras pueda haber alguna responsabilidad.</p>
+          <h3>Tus derechos</h3>
+          <p>Puedes pedirnos ver tus datos, corregirlos, borrarlos, llevártelos a otro servicio, limitar su uso u oponerte a él. Escribe a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a> y dinos qué necesitas. Te contestaremos como máximo en un mes. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+        </section>
+
+        <section id="cookies" aria-labelledby="t-cookies">
+          <h2 id="t-cookies">Cookies</h2>
+          <p>Esta web no usa cookies de publicidad ni de estadísticas, por eso no ves un aviso para aceptarlas. Solo guarda en tu navegador tres notas, que no salen de él:</p>
+          <div class="legal__tabla" tabindex="0" role="region" aria-label="Lo que se guarda en tu navegador">
+          <table>
+            <thead><tr><th scope="col">Nombre</th><th scope="col">Para qué sirve</th><th scope="col">Cuánto dura</th></tr></thead>
+            <tbody>
+              <tr><td><code>linaria-cesta</code></td><td>Recordar lo que has puesto en la cesta</td><td>Hasta que la vacíes, pagues o borres los datos del navegador</td></tr>
+              <tr><td><code>linaria-idioma</code></td><td>Recordar el idioma que has elegido</td><td>Hasta que borres los datos del navegador</td></tr>
+              <tr><td><code>linaria-bienvenida</code></td><td>No volver a enseñarte la carta de bienvenida cada vez</td><td>Hasta que borres los datos del navegador</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Puedes borrarlas cuando quieras desde los ajustes de tu navegador. Al pagar o entrar en tu cuenta pasas a la web de Stripe, que usa sus propias cookies para que el pago sea seguro. Las explica en su <a href="https://stripe.com/es/legal/cookies-policy">política de cookies</a>.</p>
+        </section>
+
+        <section id="condiciones" aria-labelledby="t-condiciones">
+          <h2 id="t-condiciones">Condiciones de venta</h2>
+          <p>Se aplican a lo que compras en linariastudio.es. Para comprar tienes que ser mayor de edad.</p>
+          <h3>Quién te vende</h3>
+          <ul>
+            <li><strong>Cartas de Morna</strong>: Anna Labella Hernandez.</li>
+            <li><strong>Cartas de Melisa</strong>: Isabel Lara Castillo.</li>
+            <li><strong>Cartas de las dos</strong>: <mark class="hueco" data-legal="lasDos">[pendiente: quién vende y factura este plan]</mark></li>
+          </ul>
+          <p>Sus datos están en el <a href="#aviso">aviso legal</a>. Todos los pagos entran por una misma cuenta de Stripe, a nombre de <mark class="hueco" data-legal="stripe">[pendiente: titular de la cuenta]</mark>.</p>
+          <h3>Qué puedes comprar</h3>
+          <ul>
+            <li><strong>Mail Club</strong>: una suscripción mensual a un sobre ilustrado que te llega por correo postal. Cuesta <span data-precio="una"></span> € al mes con una maestra y <span data-precio="dos"></span> € al mes con las dos.</li>
+            <li><strong>Mail Club de regalo</strong>: 1, 3, 6 o 12 meses en un único pago. No se renueva.</li>
+            <li><strong>Cartas de meses pasados</strong>: sueltas, en un único pago, a <span data-precio="pasado"></span> € cada una.</li>
+          </ul>
+          <p>Los precios incluyen los impuestos y el envío. El precio que vale es el que ves antes de pagar. Las plazas del Mail Club son limitadas.</p>
+          <h3>Cómo se compra y se paga</h3>
+          <p>Añades lo que quieras a la cesta, la revisas y pasas a la página de pago de Stripe, donde escribes tus datos y puedes corregirlos antes de confirmar. Después recibes un correo con el recibo. El contrato se hace en castellano.</p>
+          <h3>Cuándo se cobra la suscripción</h3>
+          <p>La primera carta se paga al suscribirte. Las siguientes se cobran solas el día 5 de cada mes, empezando el mes siguiente. Si te suscribes a final de mes, los dos primeros cobros quedarán muy juntos.</p>
+          <p>La suscripción no tiene permanencia y sigue hasta que la canceles. Si cambiara el precio, te avisaríamos con tiempo para que puedas darte de baja antes de pagar el nuevo.</p>
+          <h3>Cómo darte de baja</h3>
+          <p>Cuando quieras y sin coste, desde <a href="#cuenta">tu cuenta</a> o escribiendo a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a>. Si lo haces antes del día 5, ya no se cobra ese mes. Lo que ya esté pagado se envía con normalidad.</p>
+          <h3>Envíos</h3>
+          <p>Enviamos solo a España, por correo ordinario y sin número de seguimiento. Los sobres salen en dos tandas: el día 15 y antes de final de mes. Suelen tardar entre 3 y 7 días desde que salen.</p>
+          <p>Si tu sobre no llega, escríbenos. Hasta que lo recibes, el riesgo de que se pierda es nuestro: te lo reenviamos o te devolvemos el dinero. Revisa bien tu dirección, porque no podemos hacernos cargo de un sobre enviado a una dirección equivocada que nos hayas dado tú.</p>
+          <h3 id="desistimiento">Si te arrepientes: 14 días para desistir</h3>
+          <p>Tienes 14 días naturales para cancelar la compra sin dar explicaciones. Se cuentan desde que recibes el pedido o, en una suscripción o un regalo de varios meses, desde que recibes el primer sobre. También puedes hacerlo antes de que llegue.</p>
+          <p>Para desistir, usa esta página: <a class="legal__desistir" href="desistimiento.html">Desistir del contrato aquí</a>. También vale un correo a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a> o una carta al domicilio de quien te vendió que lo diga con claridad. Basta con enviarlo antes de que acaben los 14 días.</p>
+          <p>Te devolveremos todo lo que hayas pagado, incluido el envío, como máximo 14 días después de que nos avises y por el mismo medio de pago. Podemos esperar a recibir el sobre, o la prueba de que lo has enviado. Tienes 14 días desde que nos avisas para mandarlo de vuelta. Coste de la devolución: <mark class="hueco" data-legal="devolucion">[pendiente: quién lo paga]</mark></p>
+          <p>Puedes abrir el sobre y mirar lo que trae. Si las piezas vuelven usadas (pegatinas pegadas, láminas pintadas o dobladas), podemos descontar el valor que hayan perdido.</p>
+          <details class="legal__modelo">
+            <summary>Modelo de formulario de desistimiento</summary>
+            <p>Solo tienes que rellenarlo y enviarlo si quieres desistir y prefieres no usar la página.</p>
+            <p>A la atención de Anna Labella Hernandez (cartas de Morna) o de Isabel Lara Castillo (cartas de Melisa), en el domicilio que aparece en el aviso legal o en hola@linariastudio.es:</p>
+            <p>Por la presente le comunico que desisto de mi contrato de venta del siguiente bien:<br>Pedido el / recibido el:<br>Nombre:<br>Domicilio:<br>Firma (solo si se presenta en papel):<br>Fecha:</p>
+          </details>
+          <h3>Si algo llega mal</h3>
+          <p>Si el sobre llega roto, incompleto o con un defecto, escríbenos con una foto y lo arreglamos sin coste. Todos los productos tienen la garantía legal de conformidad de tres años desde la entrega.</p>
+          <h3>Reclamaciones</h3>
+          <p>Escribe a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a> y buscaremos una solución. Si no llegamos a un acuerdo, puedes acudir a la oficina de consumo de tu ayuntamiento o de tu comunidad autónoma.</p>
+        </section>
+        <p class="legal__fecha" data-legal-opcional="actualizado" hidden>Última actualización: <span data-legal="actualizado"></span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__caja">
+      <a class="pie__logo" href="index.html" aria-label="Linaria Studio, inicio"><img src="assets/img/logo.png" alt="" width="800" height="396" loading="lazy"></a>
+      <svg class="ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
+      <nav class="pie__nav" aria-label="Pie de página">
+        <a href="index.html#recetario">Mail Club</a><a href="eventos.html">Eventos</a><a href="editorial.html">Editorial</a><a href="tienda.html">Tienda</a><a href="meses-pasados.html">Meses pasados</a><a href="index.html#remitentes">Sobre nosotras</a>
+      </nav>
+      <nav class="pie__nav pie__nav--legal" aria-label="Información legal">
+        <a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#condiciones">Condiciones de venta</a><a class="pie__desistir" href="desistimiento.html">Desistir del contrato aquí</a>
+      </nav>
+      <p class="pie__correo"><a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a></p>
+      <p class="pie__firma">Escrito a mano (más o menos) en Barcelona · Linaria Studio</p>
+    </div>
+  </footer>
+</body>
+</html>

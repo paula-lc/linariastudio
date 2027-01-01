@@ -422,6 +422,7 @@ body:has(.barra-superior) { padding-top: var(--alto-barra, 0px); }
 .cajon__error { margin: 10px 0 0; text-align: center; font-style: italic; font-size: 15px; color: #8a2f2a; }
 .cajon__error:empty { display: none; }
 .cajon__pagar[aria-busy="true"] { opacity: .6; cursor: progress; }
+.cajon__legal { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--tinta-suave); }
 .cajon__envio { margin: 4px 0 18px; text-align: right; font-family: var(--maquina); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--oliva); }
 
 /* sobrecito que vuela a la cesta */
@@ -529,6 +530,10 @@ body:has(.barra-superior) { padding-top: var(--alto-barra, 0px); }
 .pie__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
 .pie__nav a, .pie__correo a { font-family: var(--maquina); font-size: 12px; text-transform: uppercase; letter-spacing: var(--espaciado); text-decoration: none; padding: 6px 0; }
 .pie__nav a:hover, .pie__correo a:hover { color: var(--lima); }
+/* enlaces legales: más discretos que el menú, menos el de desistir, que la ley pide destacado */
+.pie__nav--legal { margin-top: 10px; gap: 2px 22px; }
+.pie__nav--legal a { font-size: 11px; letter-spacing: .12em; }
+.pie__nav--legal .pie__desistir { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
 .pie__correo { margin: 10px 0 0; }
 .pie__firma { margin: 8px 0 0; font-style: italic; font-size: 16px; opacity: .85; }
 .pie :focus-visible { outline-color: var(--lima); }

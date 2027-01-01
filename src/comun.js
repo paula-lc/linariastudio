@@ -240,6 +240,7 @@ function montaCesta() {
         <p class="cajon__envio">Gastos de envío e impuestos incluidos</p>
         <button class="boton boton--ancho cajon__pagar" type="button">Pasar página</button>
         <p class="cajon__error" role="alert" data-i18n-skip></p>
+        <p class="cajon__legal">Al pagar aceptas las <a href="legal.html#condiciones">condiciones de venta</a> y la <a href="legal.html#privacidad">política de privacidad</a>.</p>
       </footer>
     </div></dialog>`);
   cajon = $('#cesta');

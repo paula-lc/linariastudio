@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Desistir del contrato · Linaria Studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linaria Studio">
+  <meta property="og:title" content="Desistir del contrato · Linaria Studio">
+  <meta property="og:description" content="Cancela tu compra en Linaria Studio durante los 14 días siguientes a recibirla.">
+  <meta property="og:url" content="https://linariastudio.es/desistimiento.html">
+  <meta property="og:image" content="https://linariastudio.es/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Cancela tu compra en Linaria Studio durante los 14 días siguientes a recibirla.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script type="module" src="./src/desistimiento.js"></script>
+</head>
+<body data-sin-bienvenida>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="barra-superior">
+    <div class="aviso" role="note"><p>Recibe tu carta con gastos de envío incluidos</p></div>
+    <header class="cabecera">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú">
+        <span class="menu-btn__lineas" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-btn__txt" aria-hidden="true">Menú</span>
+      </button>
+      <nav class="nav nav--izq" aria-label="Principal">
+        <div class="desplegable desplegable--servicios">
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-servicios"><span>Servicios</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <ul class="desplegable__menu" id="menu-servicios">
+            <li><a href="index.html#recetario">Mail Club</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="editorial.html">Editorial</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+          </ul>
+        </div>
+        <a class="nav__link" href="meses-pasados.html">Meses pasados</a>
+      </nav>
+
+      <a class="logo" href="index.html" aria-label="Linaria Studio, inicio">
+        <img src="assets/img/logo.png" alt="" width="800" height="396">
+      </a>
+
+      <nav class="nav nav--der" aria-label="Secundaria">
+        <a class="nav__link" href="index.html#remitentes">Sobre nosotras</a>
+        <div class="desplegable desplegable--idioma">
+          <button class="nav__link desplegable__btn" type="button" aria-expanded="false" aria-controls="menu-idioma"><span>Idioma</span><svg class="desplegable__flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8c2 2 3 3 5 5 2-2 3-3 5-5"/></svg></button>
+          <ul class="desplegable__menu" id="menu-idioma">
+            <li><button type="button" data-lang="es" lang="es" class="is-activo" aria-pressed="true">Castellano</button></li>
+            <li><button type="button" data-lang="ca" lang="ca" aria-pressed="false">Català</button></li>
+            <li><button type="button" data-lang="eu" lang="eu" aria-pressed="false">Euskara</button></li>
+          </ul>
+        </div>
+        <button class="nav__link cesta__btn" type="button" aria-haspopup="dialog" aria-controls="cesta" aria-expanded="false">
+          <svg class="cesta__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.4c4.6-.3 9-.2 13.6.1l-1.1 11.3c-3.8.3-7.6.3-11.4 0z"/><path d="M8.8 8.2c-.2-3 1.2-4.9 3.2-4.9s3.4 1.9 3.2 4.9"/></svg>
+          <span class="cesta__txt">Cesta</span> (<span class="cesta__num">0</span>)
+        </button>
+      </nav>
+    </header>
+  </div>
+
+  <main id="contenido">
+    <section class="seccion legal">
+      <div class="seccion__caja seccion__caja--estrecha">
+        <header class="cabeza">
+          <p class="antetitulo">Tienes 14 días</p>
+          <h1 class="titulo">Desistir del <em>contrato</em></h1>
+          <svg class="ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
+          <p class="intro">Si te has arrepentido de tu compra, puedes cancelarla en los 14 días siguientes a recibir tu primer sobre. No tienes que explicarnos por qué.</p>
+        </header>
+        <form class="desistir" id="desistir" novalidate>
+          <div class="desistir__paso" id="desistir-datos">
+            <div class="desistir__campo"><label for="d-nombre">Tu nombre</label><input id="d-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre"><p class="desistir__error" id="e-nombre" hidden>Escribe tu nombre.</p></div>
+            <div class="desistir__campo"><label for="d-correo">El correo con el que compraste</label><input id="d-correo" name="correo" type="email" autocomplete="email" required aria-describedby="e-correo"><p class="desistir__error" id="e-correo" hidden>Escribe un correo válido.</p></div>
+            <div class="desistir__campo"><label for="d-pedido">Número de factura o fecha de compra</label><input id="d-pedido" name="pedido" type="text" required aria-describedby="a-pedido e-pedido"><p class="desistir__ayuda" id="a-pedido">El número está en el correo de la factura.</p><p class="desistir__error" id="e-pedido" hidden>Necesitamos uno de los dos para encontrar tu compra.</p></div>
+            <button class="boton boton--ancho" type="submit">Continuar</button>
+          </div>
+          <div class="desistir__paso" id="desistir-revisa" hidden>
+            <h2 tabindex="-1">Revisa antes de enviar</h2>
+            <blockquote class="desistir__declaracion" data-i18n-skip></blockquote>
+            <button class="boton boton--ancho" type="button" data-confirma>Confirmar desistimiento</button>
+            <p class="centro"><button class="enlace" type="button" data-vuelve>Cambiar los datos</button></p>
+            <p class="desistir__error" id="e-envio" role="alert" hidden>No hemos podido enviarlo. Escríbenos a hola@linariastudio.es.</p>
+          </div>
+          <div class="desistir__paso" id="desistir-hecho" hidden>
+            <h2 tabindex="-1" data-correo hidden>Falta un paso: pulsa Enviar en tu correo</h2>
+            <h2 tabindex="-1" data-enviado hidden>Hemos recibido tu desistimiento</h2>
+            <p data-correo hidden>Se ha abierto tu programa de correo con el mensaje escrito. Si no se ha abierto, copia este texto y mándalo a <a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a>.</p>
+            <p>Guarda una copia de tu declaración:</p>
+            <blockquote class="desistir__declaracion" data-i18n-skip></blockquote>
+          </div>
+        </form>
+        <p class="desistir__nota">¿Solo quieres dejar de recibir cartas? Puedes darte de baja de la suscripción desde <a href="#cuenta">tu cuenta</a>.</p>
+        <p class="desistir__nota">Los plazos y las devoluciones están en las <a href="legal.html#desistimiento">condiciones de venta</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__caja">
+      <a class="pie__logo" href="index.html" aria-label="Linaria Studio, inicio"><img src="assets/img/logo.png" alt="" width="800" height="396" loading="lazy"></a>
+      <svg class="ramita" viewBox="0 0 240 40" aria-hidden="true"><use href="#ramita"/></svg>
+      <nav class="pie__nav" aria-label="Pie de página">
+        <a href="index.html#recetario">Mail Club</a><a href="eventos.html">Eventos</a><a href="editorial.html">Editorial</a><a href="tienda.html">Tienda</a><a href="meses-pasados.html">Meses pasados</a><a href="index.html#remitentes">Sobre nosotras</a>
+      </nav>
+      <nav class="pie__nav pie__nav--legal" aria-label="Información legal">
+        <a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#condiciones">Condiciones de venta</a><a class="pie__desistir" href="desistimiento.html">Desistir del contrato aquí</a>
+      </nav>
+      <p class="pie__correo"><a href="mailto:hola@linariastudio.es">hola@linariastudio.es</a></p>
+      <p class="pie__firma">Escrito a mano (más o menos) en Barcelona · Linaria Studio</p>
+    </div>
+  </footer>
+</body>
+</html>
