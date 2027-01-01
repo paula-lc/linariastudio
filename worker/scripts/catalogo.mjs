@@ -45,8 +45,8 @@ for (const p of precios()) {
 const portal = {
   business_profile: {
     headline: 'Linaria Studio · Tu suscripción al Mail Club',
-    privacy_policy_url: 'https://linariastudio.es/',
-    terms_of_service_url: 'https://linariastudio.es/',
+    privacy_policy_url: 'https://linariastudio.es/legal.html#privacidad',
+    terms_of_service_url: 'https://linariastudio.es/legal.html#condiciones',
   },
   features: {
     customer_update: { enabled: true, allowed_updates: ['email', 'address', 'shipping', 'phone', 'name'] },

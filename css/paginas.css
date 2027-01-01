@@ -109,3 +109,42 @@
 .oficio p { margin: 0; font-size: 18px; color: var(--tinta-suave); }
 .oficios__nota { margin: 34px auto 0; max-width: 560px; text-align: center; font-style: italic; font-size: 19px; color: var(--tinta-suave); }
 @media (max-width: 860px) { .oficios { grid-template-columns: 1fr; max-width: 460px; } }
+
+/* ---------- Página legal y desistimiento ---------- */
+.legal__indice { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin-bottom: 32px; }
+.legal__indice a { padding: 8px 0; font-family: var(--maquina); font-size: 12.5px; text-transform: uppercase; letter-spacing: .12em; color: var(--granate); text-underline-offset: 4px; }
+.legal__borrador { padding: 10px 16px; text-align: center; font-weight: 600; background: var(--lima); color: var(--oliva-noche); }
+html[lang="es"] .legal__idioma { display: none; }
+.legal__idioma { text-align: center; font-style: italic; color: var(--tinta-suave); }
+.legal__texto > section { padding-top: 26px; margin-top: 34px; border-top: 1px solid var(--linea); }
+.legal__texto h2, .desistir h2 { margin: 0 0 14px; font-weight: 400; font-size: clamp(30px, 4.4vw, 40px); line-height: 1.1; color: var(--granate); }
+.legal__texto h3 { margin: 28px 0 6px; font-weight: 600; font-size: 22px; line-height: 1.25; color: var(--oliva-hondo); }
+.legal__texto p { margin: 0 0 12px; text-wrap: pretty; }
+.legal__texto ul { margin: 0 0 12px; padding-left: 22px; }
+.legal__texto li { margin-bottom: 6px; }
+.legal__texto code { font-family: var(--maquina); font-size: 15px; }
+.legal__datos { margin: 0 0 12px; }
+.legal__datos > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--linea); }
+.legal__datos > div[hidden] { display: none; }
+.legal__datos dt { font-weight: 600; }
+.legal__datos dd { margin: 0; overflow-wrap: anywhere; }
+.hueco { padding: 0 4px; background: var(--lima); color: var(--oliva-noche); }
+.legal__tabla { overflow-x: auto; margin: 0 0 16px; }
+.legal__tabla table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+.legal__tabla th, .legal__tabla td { padding: 9px 12px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+.legal__desistir { font-weight: 700; color: var(--granate); }
+.legal__modelo { margin: 16px 0; padding: 12px 18px; background: var(--papel); border: 1px solid var(--linea); }
+.legal__modelo summary { cursor: pointer; font-weight: 600; }
+.legal__modelo p { margin: 12px 0 0; }
+.legal__fecha { margin-top: 34px !important; font-style: italic; }
+
+.desistir { max-width: 520px; margin: 0 auto 30px; }
+.desistir h2:focus { outline: none; }
+.desistir__campo { margin-bottom: 20px; }
+.desistir__campo label { display: block; margin-bottom: 4px; font-weight: 600; }
+.desistir__campo input { width: 100%; min-height: 48px; padding: 8px 12px; font: inherit; color: inherit; background: var(--papel); border: 1px solid var(--tinta-suave); border-radius: 3px; }
+.desistir__campo input[aria-invalid="true"] { border-color: #8a2f2a; }
+.desistir__ayuda { margin: 4px 0 0; font-size: 16px; color: var(--tinta-suave); }
+.desistir__error { margin: 4px 0 0; font-size: 16px; color: #8a2f2a; }
+.desistir__declaracion { margin: 0 0 22px; padding: 16px 20px; background: var(--papel); border: 1px solid var(--linea); overflow-wrap: anywhere; }
+.desistir__nota { max-width: 520px; margin: 0 auto 8px; text-align: center; font-size: 17px; color: var(--tinta-suave); }

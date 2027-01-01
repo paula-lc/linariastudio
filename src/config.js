@@ -70,3 +70,16 @@ export const REDES = {
   anna: { portfolio: '', instagram: '' },
   isabel: { portfolio: '', instagram: '' },
 };
+
+// Datos legales (legal.html). Los dan las artistas. Lo que esté vacío sale marcado como pendiente en la página.
+// Los nombres de las dos vendedoras están escritos en legal.html.
+export const LEGAL = {
+  // domicilio: calle, número, código postal y ciudad
+  annaNif: '', annaDomicilio: '', annaTelefono: '',
+  isabelNif: '', isabelDomicilio: '', isabelTelefono: '',
+  lasDos: '',       // quién vende y factura el plan con las dos maestras
+  stripe: '',       // a nombre de quién está la cuenta de Stripe
+  devolucion: '',   // «corre de tu cuenta.» o «lo pagamos nosotras.»
+  proveedores: '',  // quién más ve los datos de las clientas: correo, gestoría, envíos…
+  actualizado: '',  // fecha de la última revisión, por ejemplo «20 de enero de 2027»
+};
