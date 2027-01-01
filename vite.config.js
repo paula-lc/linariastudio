@@ -15,6 +15,7 @@ export default defineConfig({
         eventos: resolve(import.meta.dirname, 'eventos.html'),
         editorial: resolve(import.meta.dirname, 'editorial.html'),
         gracias: resolve(import.meta.dirname, 'gracias.html'),
+        noEncontrada: resolve(import.meta.dirname, '404.html'),
       },
     },
   },
