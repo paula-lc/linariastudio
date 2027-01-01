@@ -64,3 +64,9 @@ export const MESES_PASADOS = {
   driade: [],
   bruja: [],
 };
+
+// Redes de cada ilustradora (dorso de su carta). Un enlace vacío no se muestra.
+export const REDES = {
+  anna: { portfolio: '', instagram: '' },
+  isabel: { portfolio: '', instagram: '' },
+};

@@ -1,6 +1,8 @@
 // La postal de contacto: desplegable accesible del asunto, validación y envío.
 // Se usa en la portada, en Eventos y en Editorial.
 import { FORMULARIO_URL } from './config.js';
+
+const CORREO = 'hola@linariastudio.es';
 import { t } from './i18n.js';
 import { nombreMes } from './comun.js';
 
@@ -75,8 +77,14 @@ function postal() {
 
     const gracias = t('Gracias, {nombre}. Te contestaremos a {correo}.', { nombre: nombre.value.trim(), correo: email.value.trim() });
     const aviso = $('.postal__aviso');
-    // sin servicio de formularios configurado, la postal se queda en modo de prueba
-    if (!FORMULARIO_URL) { aviso.hidden = false; sella(gracias); return; }
+    // sin servicio de formularios, la postal sale por el correo de quien escribe: se abre su programa
+    // de correo con el mensaje ya escrito para hola@linariastudio.es y solo tiene que pulsar Enviar
+    if (!FORMULARIO_URL) {
+      const asunto = form.querySelector('.lista input[type=hidden]')?.value || 'Contacto';
+      const cuerpo = `${nota.value.trim()}\n\n${nombre.value.trim()}\n${email.value.trim()}`;
+      location.href = `mailto:${CORREO}?subject=${encodeURIComponent('Postal desde la web: ' + asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      aviso.hidden = false; sella(gracias); return;
+    }
 
     enviar.disabled = true;
     enviar.textContent = t('Sellando…');

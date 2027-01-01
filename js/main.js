@@ -1,6 +1,6 @@
 /* Linaria Studio · interacciones de la portada */
 import { anadirACesta } from '../src/comun.js';
-import { PLAZAS_LIBRES, REGALO_MESES, MAESTRAS, DESCUENTO_DOS, precioMensual, precioRegalo, descuentoRegalo } from '../src/config.js';
+import { PLAZAS_LIBRES, REGALO_MESES, MAESTRAS, DESCUENTO_DOS, REDES, precioMensual, precioRegalo, descuentoRegalo } from '../src/config.js';
 import { t, traduce, euros } from '../src/i18n.js';
 import '../src/postal.js';
 import { iniciarNaipes } from '../src/naipes.js';
@@ -12,6 +12,16 @@ iniciarNaipes();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ---------- Redes de las ilustradoras: solo se muestran las que tienen enlace ---------- */
+  $$('.ident__enlaces[data-ilustradora]').forEach(p => {
+    const redes = REDES[p.dataset.ilustradora] || {};
+    $$('a', p).forEach(a => {
+      const url = redes[a.getAttribute('href').slice(1)];
+      if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.remove();
+    });
+    if (!p.querySelector('a')) p.hidden = true;
+  });
 
   /* ---------- Entrada ---------- */
   // las piezas de "Lo que cabe en un sobre" reutilizan las del sobre de la portada
