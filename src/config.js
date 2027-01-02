@@ -40,7 +40,7 @@ export { euros } from './i18n.js';
 // CUENTA_URL: enlace al portal de clientas de Stripe (lo imprime `npm run catalogo` en worker/).
 //   Ahora es el de MODO PRUEBA: cambiarlo por el de modo real al pasar a producción.
 export const PAGOS_URL = 'https://linaria-pagos.bakethegirl.workers.dev';
-export const CUENTA_URL = 'https://billing.stripe.com/p/login/test_cNiaEX1FL7x30ivaRcdQQ00';
+export const CUENTA_URL = 'https://billing.stripe.com/p/login/test_28E5kDgKbgiYapDgStgUM00';
 
 // Formulario de contacto. Vacío = modo de prueba (la postal no se envía).
 // Para que llegue al correo: crear un formulario en formspree.io y pegar aquí su dirección,
